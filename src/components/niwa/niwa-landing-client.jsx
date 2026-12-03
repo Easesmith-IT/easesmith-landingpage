@@ -1,1433 +1,1647 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import { motion } from "motion/react";
 import { useEffect, useState } from "react";
-import {
-  ArrowRight,
-  BarChart3,
-  BellRing,
-  Bot,
-  BriefcaseBusiness,
-  Building2,
-  CalendarClock,
-  CheckCircle2,
-  ChevronRight,
-  CreditCard,
-  Factory,
-  GraduationCap,
-  HeartPulse,
-  LayoutDashboard,
-  Link2,
-  LockKeyhole,
-  MessageSquare,
-  RadioTower,
-  ShieldCheck,
-  Store,
-  Stethoscope,
-  Users,
-  Webhook,
-  Workflow,
-  Wrench,
-} from "lucide-react";
 
-const trustStrip = [
-  "Official WhatsApp Business Platform",
-  "API First",
-  "Enterprise Ready",
-  "Cloud Hosted",
-  "Secure Infrastructure",
-];
-
-const heroTrustBadges = [
-  "Official WhatsApp Business Platform",
-  "Enterprise Ready",
-  "Secure APIs",
-  "AI Powered",
-  "Cloud Hosted",
-];
-
-const niwaCapabilities = [
+const moduleGridItems = [
   {
-    title: "Payment Reminders",
-    description: "Automatically remind customers before due dates.",
-    icon: CreditCard,
+    label: "Customers",
+    icon: "groups",
+    href: "#workspace",
+    delay: "0ms",
+    cardClass: "border-teal-100 hover:border-teal-300",
+    iconBoxClass: "bg-teal-50 text-teal-600 border-teal-200/70",
   },
   {
-    title: "Appointment Reminders",
-    description: "Reduce missed appointments with automated confirmations and reminders.",
-    icon: CalendarClock,
+    label: "Follow-ups",
+    icon: "event_repeat",
+    href: "#workspace",
+    delay: "50ms",
+    cardClass: "border-blue-100 hover:border-blue-300",
+    iconBoxClass: "bg-blue-50 text-blue-600 border-blue-200/70",
   },
   {
-    title: "Service Reminders",
-    description: "Notify customers about upcoming vehicle services, maintenance schedules, and renewals.",
-    icon: Wrench,
+    label: "AI Calls",
+    icon: "call",
+    href: "#ai-actions",
+    delay: "100ms",
+    cardClass: "border-orange-100 hover:border-orange-300",
+    iconBoxClass: "bg-orange-50 text-orange-600 border-orange-200/70",
   },
   {
-    title: "Student Fee Reminders",
-    description: "Automatically send fee reminders, attendance notifications, and important school updates.",
-    icon: GraduationCap,
+    label: "Orders",
+    icon: "inventory_2",
+    href: "#operations",
+    delay: "150ms",
+    cardClass: "border-indigo-100 hover:border-indigo-300",
+    iconBoxClass: "bg-indigo-50 text-indigo-600 border-indigo-200/70",
   },
   {
-    title: "AI Customer Support",
-    description: "Answer customer questions instantly using AI-powered conversations.",
-    icon: Bot,
+    label: "Invoices",
+    icon: "receipt_long",
+    href: "#operations",
+    delay: "200ms",
+    cardClass: "border-rose-100 hover:border-rose-300",
+    iconBoxClass: "bg-rose-50 text-rose-600 border-rose-200/70",
   },
   {
-    title: "Broadcast Campaigns",
-    description: "Send official WhatsApp campaigns to opted-in customers.",
-    icon: RadioTower,
+    label: "Payments",
+    icon: "payments",
+    href: "#operations",
+    delay: "250ms",
+    cardClass: "border-emerald-100 hover:border-emerald-300",
+    iconBoxClass: "bg-emerald-50 text-emerald-600 border-emerald-200/70",
   },
   {
-    title: "Customer Notifications",
-    description: "Deliver invoices, order updates, payment confirmations, OTPs, and alerts automatically.",
-    icon: BellRing,
+    label: "Team Tasks",
+    icon: "task_alt",
+    href: "#operations",
+    delay: "300ms",
+    cardClass: "border-amber-100 hover:border-amber-300",
+    iconBoxClass: "bg-amber-50 text-amber-600 border-amber-200/70",
   },
   {
-    title: "Workflow Automation",
-    description: "Create automated business workflows without writing code.",
-    icon: Workflow,
+    label: "Reports",
+    icon: "bar_chart",
+    href: "#operations",
+    delay: "350ms",
+    cardClass: "border-lime-200/80 hover:border-lime-300",
+    iconBoxClass: "bg-lime-50 text-lime-700 border-lime-200/80",
   },
 ];
 
-const workflowSteps = [
+const mobileModuleTiles = [
   {
-    title: "Create Your Account",
-    description: "Sign up and access your NiWa dashboard.",
-    icon: LayoutDashboard,
+    label: "Customers",
+    icon: "group",
+    tileClass: "bg-[#7ff6ed]/30 text-[#00201e]",
+    iconBoxClass: "bg-[#006763] text-white",
   },
   {
-    title: "Connect WhatsApp Business",
-    description:
-      "Securely connect your official WhatsApp Business Account using Meta's official onboarding.",
-    icon: MessageSquare,
+    label: "Follow-ups",
+    icon: "task_alt",
+    tileClass: "bg-[#dbe1ff]/40 text-[#00174b]",
+    iconBoxClass: "bg-[#0051d5] text-white",
   },
   {
-    title: "Connect Your Business Software",
-    description:
-      "Integrate your CRM, ERP, School ERP, Hospital Software, DMS, APIs, or Webhooks.",
-    icon: Link2,
+    label: "AI Calls",
+    icon: "call",
+    tileClass: "bg-[#ffdbce]/50 text-[#370e00]",
+    iconBoxClass: "bg-[#cc4900] text-[#fffbff]",
   },
   {
-    title: "Create Automation",
-    description:
-      "Build no-code workflows for reminders, notifications, AI support, and customer engagement.",
-    icon: Workflow,
+    label: "Orders",
+    icon: "inventory_2",
+    tileClass: "bg-[#dbe1ff]/60 text-[#00174b]",
+    iconBoxClass: "bg-[#316bf3] text-[#fefcff]",
   },
   {
-    title: "NiWa Automates Everything",
-    description:
-      "Messages are automatically delivered to your customers while analytics, conversations, and workflows stay synchronized.",
-    icon: SparkWorkflowIcon,
-  },
-];
-
-const enterpriseTrustCards = [
-  "Official WhatsApp Business Platform",
-  "Secure Cloud Infrastructure",
-  "Role-Based Access",
-  "API First Architecture",
-  "Webhooks",
-  "End-to-End Encryption Support",
-  "Enterprise Analytics",
-  "Scalable Infrastructure",
-];
-
-const manualProblems = [
-  "Manual reminders",
-  "Forgotten follow-ups",
-  "Missed appointments",
-  "Delayed customer responses",
-  "Scattered communication",
-  "Lost revenue",
-];
-
-const features = [
-  {
-    title: "WhatsApp Business",
-    description:
-      "Connect your verified WhatsApp Business Account and send operational messages from the systems you already use.",
-    icon: MessageSquare,
-    screenshotLabel: "Connected number",
-    workflow: "ERP invoice due -> reminder sent -> customer reply captured",
+    label: "Invoices",
+    icon: "receipt_long",
+    tileClass: "bg-[#ffdbce]/40 text-[#370e00]",
+    iconBoxClass: "bg-[#a33900] text-white",
   },
   {
-    title: "Workflow Builder",
-    description:
-      "Build logic visually with triggers, conditions, AI decisions, message actions, and CRM updates.",
-    icon: Workflow,
-    screenshotLabel: "Visual automation",
-    workflow: "Trigger -> condition -> AI decision -> WhatsApp -> CRM update",
+    label: "Payments",
+    icon: "payments",
+    tileClass: "bg-[#7ff6ed]/40 text-[#00201e]",
+    iconBoxClass: "bg-[#00837d] text-[#f3fffd]",
   },
   {
-    title: "AI Chatbot",
-    description:
-      "Automate first-response conversations, qualify leads, answer routine questions, and hand off when needed.",
-    icon: Bot,
-    screenshotLabel: "AI message flow",
-    workflow: "Customer asks -> AI answers -> team notified if needed",
+    label: "Team Tasks",
+    icon: "checklist",
+    tileClass: "bg-[#ffdbce]/30 text-[#370e00]",
+    iconBoxClass: "bg-[#cc4900] text-[#fffbff]",
   },
   {
-    title: "Payment Reminder",
-    description:
-      "Reduce missed collections with due-date reminders, escalations, and payment acknowledgment flows.",
-    icon: CreditCard,
-    screenshotLabel: "Billing reminder",
-    workflow: "Due date upcoming -> reminder sent -> payment logged",
-  },
-  {
-    title: "Appointment Reminder",
-    description:
-      "Send confirmations, reminder nudges, and follow-up actions to reduce no-shows.",
-    icon: CalendarClock,
-    screenshotLabel: "Appointment flow",
-    workflow: "Appointment booked -> reminder sent -> attendance updated",
-  },
-  {
-    title: "Broadcast Campaign",
-    description:
-      "Run high-volume outbound communication to opted-in users with visibility into results.",
-    icon: RadioTower,
-    screenshotLabel: "Campaign delivery",
-    workflow: "Audience selected -> campaign approved -> responses tracked",
-  },
-  {
-    title: "Shared Team Inbox",
-    description:
-      "Give support and operations one conversation layer instead of scattered phone, chat, and manual logs.",
-    icon: Users,
-    screenshotLabel: "Unified inbox",
-    workflow: "Message received -> owner assigned -> status updated",
-  },
-  {
-    title: "REST API",
-    description:
-      "Trigger outbound communication, sync records, and embed NiWa into your existing stack.",
-    icon: Link2,
-    screenshotLabel: "API event",
-    workflow: "POST /messages -> delivery status -> webhook callback",
-  },
-  {
-    title: "Webhooks",
-    description:
-      "Receive real-time status updates and automate downstream actions across business systems.",
-    icon: Webhook,
-    screenshotLabel: "Webhook event",
-    workflow: "Message delivered -> webhook fired -> CRM timeline updated",
-  },
-  {
-    title: "Analytics",
-    description:
-      "Track delivery, read rate, response rate, and workflow performance at a business level.",
-    icon: BarChart3,
-    screenshotLabel: "Delivery analytics",
-    workflow: "Sent -> delivered -> read -> replied -> converted",
-  },
-  {
-    title: "CRM Integration",
-    description:
-      "Use customer records, status changes, and lifecycle events to automate the next message instantly.",
-    icon: BriefcaseBusiness,
-    screenshotLabel: "CRM sync",
-    workflow: "Lead stage changed -> follow-up triggered",
-  },
-  {
-    title: "ERP Integration",
-    description:
-      "Connect orders, invoices, appointments, or service updates directly to customer communication.",
-    icon: Building2,
-    screenshotLabel: "ERP event",
-    workflow: "Invoice generated -> payment reminder scheduled",
+    label: "Reports",
+    icon: "bar_chart",
+    tileClass: "bg-[#7ff6ed]/25 text-[#00201e]",
+    iconBoxClass: "bg-[#006763] text-white",
   },
 ];
 
-const productScreens = [
+const dailyOperationCards = [
   {
-    title: "Dashboard",
-    subtitle: "See delivery, response, and automation activity in one place.",
-    icon: LayoutDashboard,
+    title: "Customer Management",
+    description:
+      "Complete account histories, key contacts, custom fields, and live activity timelines in one searchable directory.",
+    icon: "groups",
+    delay: "0ms",
+    cardHoverClass: "hover:border-teal-200 hover:bg-teal-50/20",
+    iconBoxClass: "bg-teal-50 text-teal-600 border-teal-200/70",
   },
   {
-    title: "Workflow Builder",
-    subtitle: "Map trigger-based communication visually instead of manually.",
-    icon: Workflow,
+    title: "Sales Follow-ups",
+    description:
+      "Automated task queues, due-date reminders, and clear ownership so no warm lead or renewal ever slips through.",
+    icon: "event_repeat",
+    delay: "60ms",
+    cardHoverClass: "hover:border-blue-200 hover:bg-blue-50/20",
+    iconBoxClass: "bg-blue-50 text-blue-600 border-blue-200/70",
   },
   {
-    title: "Shared Inbox",
-    subtitle: "Collaborate on conversations without losing context.",
-    icon: Users,
+    title: "AI Calling",
+    description:
+      "Automate routine check-ins, payment reminders, and order confirmations with instant call transcripts and outcomes.",
+    icon: "call",
+    delay: "120ms",
+    cardHoverClass: "hover:border-orange-200 hover:bg-orange-50/20",
+    iconBoxClass: "bg-orange-50 text-orange-600 border-orange-200/70",
   },
   {
-    title: "Analytics",
-    subtitle: "Measure delivery, reads, replies, and channel performance.",
-    icon: BarChart3,
+    title: "Orders & Invoices",
+    description:
+      "Convert approved quotes into orders and branded invoices in one click, with real-time delivery tracking.",
+    icon: "receipt_long",
+    delay: "180ms",
+    cardHoverClass: "hover:border-indigo-200 hover:bg-indigo-50/20",
+    iconBoxClass: "bg-indigo-50 text-indigo-600 border-indigo-200/70",
   },
   {
-    title: "Broadcast",
-    subtitle: "Send approved updates to opted-in audiences at scale.",
-    icon: RadioTower,
+    title: "Payment Tracking",
+    description:
+      "Monitor paid, pending, and overdue balances at a glance with automated reconciliation and receipt dispatch.",
+    icon: "payments",
+    delay: "240ms",
+    cardHoverClass: "hover:border-emerald-200 hover:bg-emerald-50/20",
+    iconBoxClass: "bg-emerald-50 text-emerald-600 border-emerald-200/70",
   },
   {
-    title: "Customer Timeline",
-    subtitle: "Track reminders, replies, and workflow history per customer.",
-    icon: BellRing,
+    title: "Team Operations",
+    description:
+      "Assign cross-functional handoffs, track daily SLA targets, and keep operations aligned without endless status meetings.",
+    icon: "task_alt",
+    delay: "300ms",
+    cardHoverClass: "hover:border-rose-200 hover:bg-rose-50/20",
+    iconBoxClass: "bg-rose-50 text-rose-600 border-rose-200/70",
   },
 ];
 
-const industries = [
+const mobileDailyOperationCards = [
   {
-    title: "Schools",
-    bullets: ["Fee reminders", "Attendance alerts", "Parent notifications"],
-    icon: GraduationCap,
+    title: "Customer Management",
+    description:
+      "Keep every contact, account note, and interaction history organized in one searchable place.",
+    icon: "groups",
+    iconBoxClass: "bg-[#7ff6ed]/50 text-[#00201e]",
   },
   {
-    title: "Hospitals",
-    bullets: ["Appointment reminders", "Lab reports", "Medicine reminders"],
-    icon: Stethoscope,
+    title: "Sales Follow-ups",
+    description:
+      "Never let a warm lead or renewal slip through the cracks with automated reminders.",
+    icon: "upcoming",
+    iconBoxClass: "bg-[#dbe1ff]/50 text-[#00174b]",
   },
   {
-    title: "Automobile",
-    bullets: ["Service reminders", "Warranty reminders", "Insurance renewal"],
-    icon: Wrench,
+    title: "AI Calling",
+    description:
+      "Automate routine check-ins, payment reminders, and order confirmations with natural voice AI.",
+    icon: "record_voice_over",
+    iconBoxClass: "bg-[#ffdbce]/50 text-[#370e00]",
   },
   {
-    title: "Real Estate",
-    bullets: ["Site visit reminders", "Lead follow-up", "Payment reminders"],
-    icon: Building2,
+    title: "Orders & Invoices",
+    description:
+      "Turn approved quotes into orders and branded invoices in a single tap.",
+    icon: "receipt",
+    iconBoxClass: "bg-[#dbe1ff]/40 text-[#00174b]",
   },
   {
-    title: "Retail",
-    bullets: ["Offers", "Order updates", "Support"],
-    icon: Store,
+    title: "Payment Tracking",
+    description:
+      "See paid, pending, and overdue balances at a glance with real-time reconciliation.",
+    icon: "paid",
+    iconBoxClass: "bg-[#7ff6ed]/40 text-[#00201e]",
   },
   {
-    title: "Manufacturing",
-    bullets: ["Dealer communication", "Purchase reminders", "Invoice notifications"],
-    icon: Factory,
+    title: "Team Operations",
+    description:
+      "Assign tasks, track daily handoffs, and keep every department aligned without extra meetings.",
+    icon: "workspaces",
+    iconBoxClass: "bg-[#ffdbce]/40 text-[#370e00]",
   },
 ];
+
+const aiPrompts = [
+  {
+    key: "overdue",
+    label: "Call overdue customers",
+    hoverClass: "hover:bg-blue-50 hover:text-blue-700",
+  },
+  {
+    key: "followups",
+    label: "Show today's follow-ups",
+    hoverClass: "hover:bg-blue-50 hover:text-blue-700",
+  },
+  {
+    key: "invoice",
+    label: "Create invoice",
+    hoverClass: "hover:bg-indigo-50 hover:text-indigo-700",
+  },
+  {
+    key: "summary",
+    label: "Summarise customer history",
+    hoverClass: "hover:bg-orange-50 hover:text-orange-700",
+  },
+];
+
+const mobileAiQueueData = {
+  overdue: {
+    title: "Call overdue customers",
+    subtitle: "AI Queue • 2 accounts ready",
+    items: [
+      { name: "Apex Supply Co.", meta: "18 days overdue", amount: "₹4,120" },
+      { name: "Northstar Retail", meta: "21 days overdue", amount: "₹2,890" },
+    ],
+  },
+  followups: {
+    title: "Show today's follow-ups",
+    subtitle: "AI Queue • 2 tasks due today",
+    items: [
+      {
+        name: "Meridian Logistics Ltd.",
+        meta: "Confirm Q3 freight schedule",
+        amount: "2:00 PM",
+      },
+      {
+        name: "Harborview Foods",
+        meta: "Renewal quote check-in",
+        amount: "4:30 PM",
+      },
+    ],
+  },
+  invoice: {
+    title: "Create invoice",
+    subtitle: "AI Draft • Ready to send",
+    items: [
+      {
+        name: "Summit Hardware",
+        meta: "Order #SO-492 • Net 15",
+        amount: "₹3,450",
+      },
+      {
+        name: "Cascade Builders",
+        meta: "Order #SO-495 • Net 30",
+        amount: "₹8,120",
+      },
+    ],
+  },
+  summary: {
+    title: "Summarise customer history",
+    subtitle: "AI Summary • Last 90 days",
+    items: [
+      {
+        name: "Meridian Logistics Ltd.",
+        meta: "12 orders • 100% on-time",
+        amount: "₹42,800",
+      },
+      {
+        name: "Apex Supply Co.",
+        meta: "4 orders • 1 open balance",
+        amount: "₹11,400",
+      },
+    ],
+  },
+};
 
 const integrations = [
-  { label: "WhatsApp", icon: MessageSquare },
-  { label: "REST API", icon: Link2 },
-  { label: "Webhook", icon: Webhook },
-  { label: "Google Sheets", icon: LayoutDashboard },
-  { label: "CRM", icon: BriefcaseBusiness },
-  { label: "ERP", icon: Building2 },
-  { label: "School ERP", icon: GraduationCap },
-  { label: "Hospital Software", icon: HeartPulse },
-  { label: "Accounting", icon: CreditCard },
-  { label: "DMS", icon: Wrench },
-];
-
-const futureIntegrations = [
-  "Email",
-  "SMS",
-  "Voice",
-  "Instagram",
-  "Facebook Messenger",
-  "Telegram",
-];
-
-const securityItems = [
   {
-    title: "Official WhatsApp Business Platform",
-    description: "Use Meta's official business messaging infrastructure.",
-    icon: MessageSquare,
+    label: "CRM",
+    icon: "hub",
+    cardHoverClass: "hover:border-teal-300",
+    iconBoxClass: "bg-teal-50 text-teal-600",
   },
   {
-    title: "Secure API Access",
-    description: "Protect integrations using authenticated API requests.",
-    icon: Link2,
+    label: "Accounting",
+    icon: "account_balance",
+    cardHoverClass: "hover:border-blue-300",
+    iconBoxClass: "bg-blue-50 text-blue-600",
   },
   {
-    title: "Encrypted Communication",
-    description: "Data is transmitted securely using industry-standard encryption.",
-    icon: LockKeyhole,
+    label: "ERP",
+    icon: "lan",
+    cardHoverClass: "hover:border-indigo-300",
+    iconBoxClass: "bg-indigo-50 text-indigo-600",
   },
   {
-    title: "Role-Based Access",
-    description: "Control who can access different areas of your workspace.",
-    icon: Users,
+    label: "WhatsApp",
+    icon: "chat",
+    cardHoverClass: "hover:border-emerald-300",
+    iconBoxClass: "bg-emerald-50 text-emerald-600",
   },
   {
-    title: "Audit Logs",
-    description: "Track important activities for transparency and accountability.",
-    icon: LayoutDashboard,
+    label: "Email",
+    icon: "mail",
+    cardHoverClass: "hover:border-orange-300",
+    iconBoxClass: "bg-orange-50 text-orange-600",
   },
   {
-    title: "Privacy by Design",
-    description: "Protect customer information with privacy-focused architecture.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Secure Cloud Infrastructure",
-    description: "Reliable cloud infrastructure built for performance and availability.",
-    icon: Building2,
-  },
-  {
-    title: "Enterprise Scalability",
-    description: "Scale from a small business to enterprise operations without changing platforms.",
-    icon: BarChart3,
+    label: "Spreadsheets",
+    icon: "table_chart",
+    cardHoverClass: "hover:border-amber-300",
+    iconBoxClass: "bg-amber-50 text-amber-600",
   },
 ];
 
-const securityTrustBadges = [
-  "Official WhatsApp Business Platform",
-  "Enterprise APIs",
-  "Cloud Hosted",
-  "Secure Authentication",
-  "Privacy Focused",
-  "High Availability",
-];
-
-const faqs = [
+const mobileIntegrations = [
   {
-    question: "Can I connect my own WhatsApp Business Account?",
-    answer:
-      "Yes. NiWa is built to connect your own WhatsApp Business Account so your business retains channel ownership and control.",
+    label: "CRM",
+    icon: "hub",
+    iconBoxClass: "bg-[#7ff6ed]/40 text-[#00201e]",
   },
   {
-    question: "Will NiWa work with my existing software?",
-    answer:
-      "Yes. NiWa is designed to connect to CRMs, ERPs, school software, hospital software, DMS tools, accounting systems, APIs, and webhook-driven workflows.",
+    label: "Accounting",
+    icon: "calculate",
+    iconBoxClass: "bg-[#dbe1ff]/40 text-[#00174b]",
   },
   {
-    question: "Can my team use it without technical knowledge?",
-    answer:
-      "Yes. Business teams can manage day-to-day workflows, while technical teams can extend automations through APIs and webhooks when needed.",
+    label: "ERP",
+    icon: "dns",
+    iconBoxClass: "bg-[#ffdbce]/40 text-[#370e00]",
   },
   {
-    question: "Can NiWa automate reminders and follow-ups?",
-    answer:
-      "Yes. Fee reminders, appointment reminders, payment nudges, service updates, and customer follow-ups are core use cases.",
+    label: "WhatsApp",
+    icon: "chat",
+    iconBoxClass: "bg-[#7ff6ed]/50 text-[#00201e]",
   },
   {
-    question: "Is the platform secure?",
-    answer:
-      "NiWa is presented as an enterprise platform with secure APIs, encrypted communication support, role-based access, audit logs, and privacy-aware architecture.",
+    label: "Email",
+    icon: "mail",
+    iconBoxClass: "bg-[#dbe1ff]/50 text-[#00174b]",
+  },
+  {
+    label: "Spreadsheets",
+    icon: "table_chart",
+    iconBoxClass: "bg-[#ffdbce]/50 text-[#370e00]",
   },
 ];
 
-const proofPoints = [
-  { value: "10 sec", label: "To understand what the product does" },
-  { value: "1 layer", label: "Between your software and the customer" },
-  { value: "0 manual", label: "Reminder chasing once workflows are live" },
-];
-
-function Reveal({ children, delay = 0, y = 24, className = "" }) {
+function ConnectedWorkflowGraphic({ className = "h-auto w-full max-w-[400px]" }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18 }}
-      transition={{ duration: 0.55, ease: "easeOut", delay }}
+    <svg
+      aria-label="NiWa Connected Workflow Graphic"
       className={className}
+      height="220"
+      viewBox="0 0 400 220"
+      width="400"
+      xmlns="http://www.w3.org/2000/svg"
     >
-      {children}
-    </motion.div>
+      <defs>
+        <linearGradient id="tealGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+          <stop offset="0%" stopColor="#00a099" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="#00a099" stopOpacity="0.04" />
+        </linearGradient>
+      </defs>
+      <rect
+        fill="url(#tealGrad)"
+        height="200"
+        rx="20"
+        stroke="#00a099"
+        strokeOpacity="0.2"
+        strokeWidth="1.5"
+        width="380"
+        x="10"
+        y="10"
+      />
+      <path
+        d="M 85 110 C 135 110, 135 65, 185 65"
+        fill="none"
+        stroke="#00a099"
+        strokeDasharray="6 4"
+        strokeWidth="2.5"
+      />
+      <path
+        d="M 85 110 C 135 110, 135 155, 185 155"
+        fill="none"
+        stroke="#3b82f6"
+        strokeDasharray="6 4"
+        strokeWidth="2.5"
+      />
+      <path
+        d="M 215 65 C 265 65, 265 110, 315 110"
+        fill="none"
+        stroke="#f97316"
+        strokeDasharray="6 4"
+        strokeWidth="2.5"
+      />
+      <path
+        d="M 215 155 C 265 155, 265 110, 315 110"
+        fill="none"
+        stroke="#84cc16"
+        strokeDasharray="6 4"
+        strokeWidth="2.5"
+      />
+      <rect
+        fill="#ffffff"
+        height="50"
+        rx="14"
+        stroke="#00a099"
+        strokeWidth="2"
+        width="50"
+        x="35"
+        y="85"
+      />
+      <circle cx="60" cy="104" fill="#00a099" r="7" />
+      <path
+        d="M 48 122 C 48 115, 72 115, 72 122"
+        fill="none"
+        stroke="#00a099"
+        strokeLinecap="round"
+        strokeWidth="2.5"
+      />
+      <rect
+        fill="#ffffff"
+        height="50"
+        rx="14"
+        stroke="#3b82f6"
+        strokeWidth="2"
+        width="50"
+        x="175"
+        y="40"
+      />
+      <rect
+        fill="#eff6ff"
+        height="20"
+        rx="4"
+        stroke="#3b82f6"
+        strokeWidth="2"
+        width="20"
+        x="190"
+        y="55"
+      />
+      <path
+        d="M 195 65 L 199 69 L 206 61"
+        fill="none"
+        stroke="#3b82f6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2.5"
+      />
+      <rect
+        fill="#ffffff"
+        height="50"
+        rx="14"
+        stroke="#f97316"
+        strokeWidth="2"
+        width="50"
+        x="175"
+        y="130"
+      />
+      <circle
+        cx="200"
+        cy="155"
+        fill="#fff7ed"
+        r="10"
+        stroke="#f97316"
+        strokeWidth="2"
+      />
+      <path
+        d="M 196 155 L 204 155 M 200 151 L 200 159"
+        stroke="#f97316"
+        strokeLinecap="round"
+        strokeWidth="2"
+      />
+      <rect fill="#00a099" height="50" rx="14" width="50" x="315" y="85" />
+      <circle cx="340" cy="110" fill="#ffffff" fillOpacity="0.2" r="11" />
+      <path
+        d="M 335 110 L 339 114 L 346 106"
+        fill="none"
+        stroke="#ffffff"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2.5"
+      />
+    </svg>
   );
 }
 
-function SectionHeading({ eyebrow, title, description, align = "left" }) {
-  const alignment = align === "center" ? "mx-auto text-center" : "";
+function ModularOperationsGraphic({ className = "h-auto w-full max-w-[360px]" }) {
+  return (
+    <svg
+      aria-label="NiWa Modular Operations Graphic"
+      className={className}
+      height="200"
+      viewBox="0 0 360 200"
+      width="360"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <rect
+        fill="#f8fafc"
+        height="180"
+        rx="18"
+        stroke="#e2e8f0"
+        strokeWidth="1.5"
+        width="340"
+        x="10"
+        y="10"
+      />
+      <rect
+        fill="#ffffff"
+        height="62"
+        rx="12"
+        stroke="#00a099"
+        strokeOpacity="0.35"
+        strokeWidth="1.5"
+        width="130"
+        x="30"
+        y="32"
+      />
+      <circle cx="52" cy="54" fill="#e6f6f5" r="10" />
+      <circle cx="52" cy="54" fill="#00a099" r="4" />
+      <rect fill="#1e293b" height="7" rx="3.5" width="68" x="70" y="47" />
+      <rect fill="#94a3b8" height="5" rx="2.5" width="46" x="70" y="60" />
+      <rect
+        fill="#ffffff"
+        height="62"
+        rx="12"
+        stroke="#f97316"
+        strokeOpacity="0.35"
+        strokeWidth="1.5"
+        width="150"
+        x="180"
+        y="32"
+      />
+      <circle cx="202" cy="54" fill="#fff7ed" r="10" />
+      <circle cx="202" cy="54" fill="#f97316" r="4" />
+      <rect fill="#1e293b" height="7" rx="3.5" width="82" x="220" y="47" />
+      <rect fill="#94a3b8" height="5" rx="2.5" width="54" x="220" y="60" />
+      <rect
+        fill="#ffffff"
+        height="56"
+        rx="12"
+        stroke="#3b82f6"
+        strokeOpacity="0.35"
+        strokeWidth="1.5"
+        width="300"
+        x="30"
+        y="112"
+      />
+      <rect
+        fill="#eff6ff"
+        height="20"
+        rx="6"
+        stroke="#3b82f6"
+        strokeWidth="1.5"
+        width="24"
+        x="48"
+        y="130"
+      />
+      <path
+        d="M 55 140 L 59 144 L 66 136"
+        fill="none"
+        stroke="#3b82f6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      />
+      <rect fill="#1e293b" height="7" rx="3.5" width="120" x="84" y="131" />
+      <rect fill="#e2e8f0" height="5" rx="2.5" width="180" x="84" y="144" />
+      <rect fill="#00a099" height="5" rx="2.5" width="126" x="84" y="144" />
+      <circle cx="305" cy="140" fill="#ecfccb" r="10" />
+      <circle cx="305" cy="140" fill="#84cc16" r="4" />
+    </svg>
+  );
+}
+
+function AiPromptOutput({ activePrompt }) {
+  if (activePrompt === "followups") {
+    return (
+      <>
+        <p className="font-semibold text-slate-900">
+          You have 6 follow-up tasks scheduled for today:
+        </p>
+        <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
+          <div className="rounded-xl border border-blue-200/70 bg-blue-50/60 p-3.5">
+            <div className="font-semibold text-slate-900">
+              Meridian Logistics
+            </div>
+            <div className="mt-0.5 text-xs font-medium text-blue-700">
+              Confirm Q3 freight volume • 3:00 PM
+            </div>
+          </div>
+          <div className="rounded-xl border border-indigo-200/70 bg-indigo-50/60 p-3.5">
+            <div className="font-semibold text-slate-900">Beacon Hardware</div>
+            <div className="mt-0.5 text-xs font-medium text-indigo-700">
+              Send updated quote • 4:30 PM
+            </div>
+          </div>
+        </div>
+        <p className="pt-2 text-xs font-medium text-[#00a099]">
+          All reminders synced to team calendar.
+        </p>
+      </>
+    );
+  }
+
+  if (activePrompt === "invoice") {
+    return (
+      <>
+        <p className="font-semibold text-slate-900">
+          Drafted INV-2026-0849 from approved Order #ORD-912:
+        </p>
+        <div className="mt-1 rounded-xl border border-indigo-200/70 bg-indigo-50/60 p-3.5">
+          <div className="font-semibold text-slate-900">
+            Meridian Logistics Ltd. — $6,400.00
+          </div>
+          <div className="mt-0.5 text-xs font-medium text-indigo-700">
+            Net 15 • Includes 4 line items &amp; ACH payment link
+          </div>
+        </div>
+        <p className="pt-2 text-xs font-medium text-[#00a099]">
+          Click to review and send to accounts@meridian.io.
+        </p>
+      </>
+    );
+  }
+
+  if (activePrompt === "summary") {
+    return (
+      <>
+        <p className="font-semibold text-slate-900">
+          Meridian Logistics Ltd. — 90-Day Snapshot:
+        </p>
+        <div className="mt-1 space-y-1 rounded-xl border border-emerald-200/70 bg-emerald-50/60 p-3.5">
+          <div className="text-xs text-slate-800">
+            • 12 completed orders totaling $48,900
+          </div>
+          <div className="text-xs text-slate-800">
+            • 100% on-time payment record (avg. 9 days)
+          </div>
+          <div className="text-xs text-slate-800">
+            • Last call: Requested Q3 rate card for 12 routes
+          </div>
+        </div>
+        <p className="pt-2 text-xs font-medium text-emerald-700">
+          Account health: Strong • Expansion opportunity.
+        </p>
+      </>
+    );
+  }
 
   return (
-    <div className={`max-w-3xl ${alignment}`}>
-      <div className="inline-flex items-center gap-2 rounded-full border border-[#D8E4F6] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#295CFF] shadow-[0_10px_30px_-24px_rgba(41,92,255,0.24)]">
-        <span className="h-2 w-2 rounded-full bg-[#18C37D]" />
-        {eyebrow}
-      </div>
-      <h2 className="mt-6 text-balance text-3xl font-black tracking-[-0.04em] text-[#081426] sm:text-4xl lg:text-5xl">
-        {title}
-      </h2>
-      <p className="mt-5 text-base leading-8 text-[#64748B] sm:text-lg">
-        {description}
+    <>
+      <p className="font-semibold text-slate-900">
+        Queued 4 accounts with invoices &gt; 15 days past due:
       </p>
-    </div>
-  );
-}
-
-function FeatureCard({ feature, index }) {
-  const Icon = feature.icon;
-
-  return (
-    <Reveal delay={index * 0.03}>
-      <div className="group h-full rounded-[2rem] border border-[#E5E7EB] bg-white p-5 shadow-[0_24px_60px_-42px_rgba(8,20,38,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#BFD1FF] hover:shadow-[0_36px_90px_-48px_rgba(41,92,255,0.22)] sm:p-6">
-        <div className="rounded-[1.5rem] border border-[#E8EEF8] bg-[linear-gradient(180deg,#F8FBFF_0%,#EFF4FF_100%)] p-4">
-          <div className="flex items-center justify-between">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#295CFF] shadow-[0_14px_32px_-20px_rgba(41,92,255,0.28)]">
-              <Icon size={20} />
-            </div>
-            <span className="rounded-full border border-[#D6E3FF] bg-white px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[#295CFF]">
-              {feature.screenshotLabel}
-            </span>
-          </div>
-          <div className="mt-5 rounded-[1.25rem] border border-[#DCE6F7] bg-[#081426] p-4 text-white">
-            <div className="flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.16em] text-[#98A7BF]">
-              <span className="h-2 w-2 rounded-full bg-[#18C37D]" />
-              Live workflow
-            </div>
-            <p className="mt-3 text-sm leading-6 text-slate-100">
-              {feature.workflow}
-            </p>
-            <div className="mt-4 flex items-center gap-2 text-xs text-[#9CC0FF]">
-              <span className="rounded-full bg-white/8 px-2 py-1">Trigger</span>
-              <ChevronRight size={14} />
-              <span className="rounded-full bg-white/8 px-2 py-1">Action</span>
-              <ChevronRight size={14} />
-              <span className="rounded-full bg-[#18C37D]/18 px-2 py-1 text-[#89F0BF]">
-                Delivered
-              </span>
-            </div>
+      <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
+        <div className="rounded-xl border border-orange-200/70 bg-orange-50/60 p-3.5">
+          <div className="font-semibold text-slate-900">Apex Supply Co.</div>
+          <div className="mt-0.5 text-xs font-medium text-orange-700">
+            $4,120 • 18 days overdue
           </div>
         </div>
-        <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#081426]">
-          {feature.title}
-        </h3>
-        <p className="mt-3 text-sm leading-7 text-[#64748B] sm:text-base">
-          {feature.description}
-        </p>
-      </div>
-    </Reveal>
-  );
-}
-
-function CapabilityCard({ item, index }) {
-  const Icon = item.icon;
-
-  return (
-    <Reveal delay={index * 0.03}>
-      <div className="group h-full rounded-[1.85rem] border border-[#E5E7EB] bg-white p-6 shadow-[0_22px_60px_-42px_rgba(8,20,38,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C7D7FF] hover:shadow-[0_34px_80px_-46px_rgba(41,92,255,0.18)]">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0F5FF] text-[#295CFF]">
-          <Icon size={22} />
+        <div className="rounded-xl border border-rose-200/70 bg-rose-50/60 p-3.5">
+          <div className="font-semibold text-slate-900">Northstar Retail</div>
+          <div className="mt-0.5 text-xs font-medium text-rose-700">
+            $2,890 • 21 days overdue
+          </div>
         </div>
-        <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#081426]">
-          {item.title}
-        </h3>
-        <p className="mt-3 text-sm leading-7 text-[#64748B] sm:text-base">
-          {item.description}
-        </p>
       </div>
-    </Reveal>
+      <p className="pt-2 text-xs font-medium text-[#00a099]">
+        Ready to dial with polite payment reminder script.
+      </p>
+    </>
   );
 }
 
 export default function NiwaLandingClient() {
-  const [showStickyCta, setShowStickyCta] = useState(false);
+  const [activePrompt, setActivePrompt] = useState("overdue");
+  const [activityLogged, setActivityLogged] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setShowStickyCta(window.scrollY > 560);
-    onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const revealElements = document.querySelectorAll(".reveal-on-scroll");
+
+    if (prefersReducedMotion) {
+      revealElements.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealElements.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
   }, []);
 
+  const handleLogActivity = () => {
+    setActivityLogged(true);
+    setTimeout(() => setActivityLogged(false), 1600);
+  };
+
+  const activePromptTitle =
+    aiPrompts.find((p) => p.key === activePrompt)?.label ||
+    "Call overdue customers";
+  const mobileQueue = mobileAiQueueData[activePrompt] || mobileAiQueueData.overdue;
+
   return (
-    <div className="bg-[#F8FAFC] text-[#081426]">
-      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#F7FAFF_0%,#F8FAFC_42%,#EEF4FF_100%)] pt-30 pb-18 sm:pt-34 lg:pt-36 lg:pb-24">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute left-1/2 top-0 h-[26rem] w-[26rem] -translate-x-1/2 rounded-full bg-[#295CFF]/10 blur-3xl" />
-          <div className="absolute left-[8%] top-[28%] h-40 w-40 rounded-full bg-[#06B6D4]/8 blur-3xl" />
-          <div className="absolute right-[7%] top-[12%] h-44 w-44 rounded-full bg-[#295CFF]/8 blur-3xl" />
-        </div>
-
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-          <div>
-            <Reveal className="max-w-none">
-              <div className="px-1 py-2 sm:px-4 lg:py-8">
-                <div className="mx-auto max-w-5xl text-center">
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  <div className="inline-flex items-center gap-3 rounded-full border border-[#D7E2F5] bg-white px-4 py-2 text-sm font-semibold text-[#081426]">
-                    <Image
-                      src="/products/niwa/niwa-logo.png"
-                      alt="NiWa"
-                      width={64}
-                      height={36}
-                      className="h-7 w-auto"
-                    />
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#295CFF]" />
-                    Official WhatsApp Business Platform
-                  </div>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#DCE6F7] bg-transparent px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#64748B]">
-                    Built by Easesmith
-                  </div>
-                </div>
-
-                <div className="mt-8 mx-auto max-w-4xl sm:mt-10">
-                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#295CFF] sm:text-sm">
-                    Enterprise Communication Automation
-                  </p>
-                  <h1 className="mt-4 mx-auto max-w-[24ch] text-balance text-[clamp(2.2rem,9vw,5rem)] font-black leading-[0.96] tracking-[-0.058em] text-[#081426] sm:mt-5">
-                    Official WhatsApp Business Platform{" "}
-                    <span className="text-[#295CFF] sm:whitespace-nowrap">for Growing Businesses</span>
-                  </h1>
-                </div>
-
-                <div className="mt-6 mx-auto max-w-3xl space-y-4 sm:mt-7">
-                  <p className="text-base leading-8 text-[#475569] sm:text-[1.18rem]">
-                    Connect your WhatsApp Business Account and automate reminders,
-                    notifications, customer support, and business workflows using
-                    AI.
-                  </p>
-                  <p className="text-sm leading-7 text-[#64748B] sm:text-lg sm:leading-8">
-                    Integrate seamlessly with your CRM, ERP, School Software,
-                    Hospital Software, DMS, or any existing business software
-                    without changing your current workflow.
-                  </p>
-                </div>
-
-                <div className="mx-auto mt-8 grid max-w-md grid-cols-2 gap-3 sm:mt-9 sm:flex sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4">
-                  <a
-                    href="https://calendly.com/mavyakunal/business-call"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex w-full min-w-0 items-center justify-center gap-2 rounded-2xl bg-[#295CFF] px-4 py-3.5 text-sm font-semibold text-white shadow-[0_24px_50px_-28px_rgba(41,92,255,0.48)] transition-all hover:-translate-y-0.5 hover:bg-[#234fe0] sm:px-8 sm:py-4 sm:text-base"
-                  >
-                    Book Demo
-                    <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-                  </a>
-                  <a
-                    href="https://calendly.com/mavyakunal/business-call"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex w-full min-w-0 items-center justify-center rounded-2xl border border-[#D7E2F5] bg-white px-4 py-3.5 text-sm font-semibold text-[#081426] shadow-[0_18px_40px_-28px_rgba(8,20,38,0.12)] transition-all hover:-translate-y-0.5 hover:border-[#BFD1FF] sm:px-8 sm:py-4 sm:text-base"
-                  >
-                    Watch Product Demo
-                  </a>
-                </div>
-
-                <div className="mt-8 space-y-5 sm:mt-10 sm:space-y-6">
-                  <div className="mx-auto flex max-w-md flex-wrap justify-center gap-3 md:max-w-none md:flex-nowrap md:overflow-x-auto">
-                    {heroTrustBadges.map((item) => (
-                      <div
-                        key={item}
-                        className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#DCE6F7] bg-white/80 px-4 py-2 text-sm font-medium text-[#334155] md:shrink-0"
-                      >
-                        <CheckCircle2 size={16} className="text-[#18C37D]" />
-                        {item}
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mx-auto grid max-w-md gap-3 sm:max-w-3xl sm:grid-cols-3">
-                    {proofPoints.map((item) => (
-                      <div
-                        key={item.label}
-                        className="rounded-2xl border border-[#E5E7EB] bg-white/72 px-4 py-4"
-                      >
-                        <div className="text-lg font-bold text-[#295CFF]">{item.value}</div>
-                        <div className="mt-1 text-sm leading-6 text-[#64748B]">{item.label}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              eyebrow="What is NiWa?"
-              title="One Platform for Every Business Conversation"
-              description="NiWa is an enterprise communication automation platform that enables businesses to connect their official WhatsApp Business Account and automate customer communication across every stage of the customer journey."
-              align="center"
-            />
-          </Reveal>
-
-          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {niwaCapabilities.map((item, index) => (
-              <CapabilityCard key={item.title} item={item} index={index} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              eyebrow="How NiWa Works"
-              title="How NiWa Works"
-              description="Get started in minutes by connecting your existing business systems and letting NiWa automate customer communication."
-              align="center"
-            />
-          </Reveal>
-
-          <div className="mt-12 rounded-[2.2rem] border border-[#E5E7EB] bg-white p-6 shadow-[0_24px_60px_-42px_rgba(8,20,38,0.14)] sm:p-8">
-            <div className="grid gap-6 lg:grid-cols-5">
-              {workflowSteps.map((step, index) => {
-                const Icon = step.icon;
-
-                return (
-                  <Reveal key={step.title} delay={index * 0.05}>
-                    <div className="relative h-full">
-                      <div className="h-full rounded-[1.6rem] border border-[#E5E7EB] bg-[#F8FAFC] p-5">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#295CFF] shadow-[0_14px_30px_-22px_rgba(41,92,255,0.18)]">
-                          <Icon size={22} />
-                        </div>
-                        <div className="mt-5 text-sm font-semibold uppercase tracking-[0.18em] text-[#94A3B8]">
-                          Step {index + 1}
-                        </div>
-                        <h3 className="mt-2 text-lg font-semibold tracking-tight text-[#081426]">
-                          {step.title}
-                        </h3>
-                        <p className="mt-3 text-sm leading-7 text-[#64748B]">
-                          {step.description}
-                        </p>
-                      </div>
-                      {index < workflowSteps.length - 1 ? (
-                        <div className="hidden lg:block">
-                          <motion.div
-                            className="absolute left-[calc(100%-0.5rem)] top-1/2 h-px w-8 bg-[linear-gradient(90deg,#295CFF,#06B6D4,#18C37D)]"
-                            animate={{ opacity: [0.35, 1, 0.35] }}
-                            transition={{ duration: 2.4, repeat: Infinity, delay: index * 0.15 }}
-                          />
-                        </div>
-                      ) : null}
-                    </div>
-                  </Reveal>
-                );
-              })}
-            </div>
-
-            <div className="mt-10 rounded-[1.8rem] border border-[#DCE6F7] bg-[linear-gradient(180deg,#081426_0%,#10213C_100%)] p-6 text-white sm:p-7">
-              <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-                <div className="max-w-xl">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9CC0FF]">
-                    Integration architecture
-                  </p>
-                  <h3 className="mt-3 text-2xl font-bold tracking-tight text-white">
-                    Connect your software stack to NiWa and deliver on WhatsApp automatically
-                  </h3>
-                </div>
-                <div className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-200">
-                  Official WhatsApp Business Account supported
-                </div>
-              </div>
-
-              <div className="mt-8 grid gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:items-center">
-                <div className="space-y-3">
-                  {[
-                    { label: "CRM", icon: BriefcaseBusiness },
-                    { label: "ERP", icon: Building2 },
-                    { label: "School ERP", icon: GraduationCap },
-                    { label: "Hospital", icon: HeartPulse },
-                    { label: "Accounting", icon: CreditCard },
-                    { label: "DMS", icon: Wrench },
-                    { label: "REST API", icon: Link2 },
-                    { label: "Webhooks", icon: Webhook },
-                  ].map((node) => {
-                    const Icon = node.icon;
-
-                    return (
-                      <div
-                        key={node.label}
-                        className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3"
-                      >
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#9CC0FF]">
-                          <Icon size={18} />
-                        </div>
-                        <span className="text-sm font-medium text-slate-100">{node.label}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <div className="hidden lg:block">
-                  <motion.div
-                    className="h-px w-14 bg-[linear-gradient(90deg,#295CFF,#06B6D4,#18C37D)]"
-                    animate={{ opacity: [0.35, 1, 0.35] }}
-                    transition={{ duration: 2.4, repeat: Infinity }}
-                  />
-                </div>
-
-                <div className="rounded-[1.7rem] border border-white/10 bg-white/[0.06] p-5">
-                  <div className="flex items-center gap-3">
-                    <Image
-                      src="/products/niwa/niwa-logo.png"
-                      alt="NiWa"
-                      width={96}
-                      height={56}
-                      className="h-10 w-auto"
-                    />
-                    <div>
-                      <div className="text-lg font-semibold text-white">NiWa AI Platform</div>
-                      <div className="text-sm text-[#9CC0FF]">
-                        Automation, orchestration, analytics
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mt-5 rounded-[1.2rem] border border-white/10 bg-white/[0.04] px-4 py-3 text-sm leading-6 text-slate-200">
-                    Messages, workflows, analytics, and customer conversations remain synchronized in one platform.
-                  </div>
-                </div>
-
-                <div className="hidden lg:block">
-                  <motion.div
-                    className="h-px w-14 bg-[linear-gradient(90deg,#295CFF,#06B6D4,#18C37D)]"
-                    animate={{ opacity: [0.35, 1, 0.35] }}
-                    transition={{ duration: 2.4, repeat: Infinity, delay: 0.2 }}
-                  />
-                </div>
-
-                <div className="space-y-3">
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#18C37D]/18 text-[#7AF0B4]">
-                        <MessageSquare size={18} />
-                      </div>
-                      <div>
-                        <div className="text-sm font-semibold text-white">
-                          WhatsApp Business
-                        </div>
-                        <div className="text-xs text-slate-300">
-                          Official account messaging
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#9CC0FF]">
-                        <Users size={18} />
-                      </div>
-                      <div>
-                        <div className="text-sm font-semibold text-white">Customer</div>
-                        <div className="text-xs text-slate-300">
-                          Reminders, alerts, support, and replies
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="text-sm text-slate-200">
-                        Message delivery animation
-                      </div>
-                      <motion.div
-                        className="flex items-center gap-2 rounded-full bg-white/8 px-3 py-1.5 text-xs text-[#89F0BF]"
-                        animate={{ opacity: [0.6, 1, 0.6] }}
-                        transition={{ duration: 1.8, repeat: Infinity }}
-                      >
-                        Delivered
-                        <CheckCircle2 size={14} />
-                      </motion.div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Enterprise Trust"
-              title="Built for Enterprise Communication"
-              description="Use your existing WhatsApp Business Account, connect the systems you already run, and automate customer communication with the controls businesses expect."
-              align="center"
-            />
-          </Reveal>
-
-          <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {enterpriseTrustCards.map((item, index) => (
-              <Reveal key={item} delay={index * 0.03}>
-                <div className="rounded-[1.6rem] border border-[#E5E7EB] bg-white px-5 py-5 shadow-[0_20px_50px_-40px_rgba(8,20,38,0.12)]">
-                  <div className="flex items-start gap-3">
-                    <ShieldCheck size={18} className="mt-1 shrink-0 text-[#295CFF]" />
-                    <span className="text-sm font-medium leading-6 text-[#334155]">
-                      {item}
-                    </span>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="pb-8">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal className="rounded-[2rem] border border-[#E5E7EB] bg-white px-6 py-7 shadow-[0_20px_50px_-38px_rgba(8,20,38,0.14)] sm:px-8">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#295CFF]">
-                  Trust strip
-                </p>
-                <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#081426]">
-                  Enterprise SaaS signals before the scroll gets deep
-                </h2>
-              </div>
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
-                {trustStrip.map((segment) => (
-                  <div
-                    key={segment}
-                    className="rounded-2xl border border-[#E5E7EB] bg-[#F8FAFC] px-4 py-3 text-sm font-semibold text-[#334155]"
-                  >
-                    {segment}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(20rem,0.95fr)] lg:px-8">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Problem"
-              title="Most Businesses Still Communicate Manually"
-              description="Teams still depend on staff to remember reminders, send updates, chase payments, and respond to routine queries. That creates missed follow-ups, slower service, and revenue leakage."
-            />
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <div className="rounded-[2rem] border border-[#E5E7EB] bg-white p-7 shadow-[0_24px_60px_-38px_rgba(8,20,38,0.14)]">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#295CFF]">
-                NiWa fixes this by design
-              </p>
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                {manualProblems.map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-start gap-3 rounded-2xl border border-[#E5E7EB] bg-[#F8FAFC] px-4 py-4"
-                  >
-                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#EF4444]" />
-                    <span className="text-sm leading-6 text-[#334155]">{item}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-6 rounded-[1.5rem] border border-[#D8E4FF] bg-[#F4F8FF] px-5 py-4 text-sm leading-7 text-[#37506D]">
-                NiWa connects your software to WhatsApp and future channels, so
-                reminders, notifications, support messages, and follow-ups
-                happen automatically instead of depending on manual effort.
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="features" className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Features"
-              title="A product page that sells the product, not the category"
-              description="Each NiWa capability is framed as something a business owner can immediately recognize: what it does, what workflow it replaces, and why it reduces manual communication."
-              align="center"
-            />
-          </Reveal>
-
-          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {features.map((feature, index) => (
-              <FeatureCard key={feature.title} feature={feature} index={index} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.86fr)_minmax(20rem,1fr)] lg:items-center">
-            <Reveal>
-              <SectionHeading
-                eyebrow="Workflow Builder"
-                title="Create logic visually instead of coordinating it manually"
-                description="The workflow experience should feel obvious to non-technical buyers: software event in, customer message out, business record updated."
-              />
-            </Reveal>
-
-            <Reveal delay={0.08}>
-              <div className="rounded-[2rem] border border-[#DCE6F7] bg-white p-6 shadow-[0_24px_60px_-38px_rgba(8,20,38,0.14)] sm:p-8">
-                <div className="space-y-4">
-                  {[
-                    { title: "Trigger", subtitle: "Invoice generated or appointment booked", icon: BellRing },
-                    { title: "Condition", subtitle: "Due date near, payment pending, or attendance missed", icon: CheckCircle2 },
-                    { title: "AI Decision", subtitle: "Choose message type, routing, or escalation path", icon: Bot },
-                    { title: "WhatsApp Message", subtitle: "Send reminder, notification, or support reply", icon: MessageSquare },
-                    { title: "Customer Reply", subtitle: "Capture response and intent in one thread", icon: Users },
-                    { title: "Update CRM", subtitle: "Push status, tags, and next action back to source system", icon: BriefcaseBusiness },
-                  ].map((item, index) => {
-                    const Icon = item.icon;
-
-                    return (
-                      <div key={item.title} className="relative">
-                        <div className="flex items-center gap-4 rounded-[1.5rem] border border-[#E5E7EB] bg-[#F8FAFC] px-5 py-4">
-                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[#295CFF] shadow-[0_16px_36px_-24px_rgba(41,92,255,0.28)]">
-                            <Icon size={20} />
-                          </div>
-                          <div>
-                            <h3 className="font-semibold text-[#081426]">{item.title}</h3>
-                            <p className="text-sm leading-6 text-[#64748B]">{item.subtitle}</p>
-                          </div>
-                        </div>
-                        {index < 5 ? (
-                          <div className="relative mx-auto flex h-7 w-7 items-center justify-center">
-                            <motion.div
-                              className="absolute h-full w-px bg-[linear-gradient(180deg,#295CFF,#06B6D4,#18C37D)]"
-                              animate={{ opacity: [0.45, 1, 0.45] }}
-                              transition={{ duration: 2.4, repeat: Infinity, delay: index * 0.2 }}
-                            />
-                            <motion.div
-                              className="h-2.5 w-2.5 rounded-full bg-[#295CFF]"
-                              animate={{ y: [0, 4, 0] }}
-                              transition={{ duration: 2.2, repeat: Infinity, delay: index * 0.2 }}
-                            />
-                          </div>
-                        ) : null}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="space-y-12">
-            <Reveal>
-              <SectionHeading
-                eyebrow="Product Screens"
-                title="Product surfaces that feel real enough to support a demo CTA"
-                description="These cards represent the core product areas a buyer expects to see when evaluating a serious communication platform."
-              />
-            </Reveal>
-
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {productScreens.map((screen, index) => {
-                const Icon = screen.icon;
-
-                return (
-                  <Reveal key={screen.title} delay={index * 0.03}>
-                    <div className="rounded-[1.75rem] border border-[#E5E7EB] bg-white p-5 shadow-[0_20px_50px_-38px_rgba(8,20,38,0.14)]">
-                      <div className="rounded-[1.4rem] border border-[#E3EBF8] bg-[linear-gradient(180deg,#F9FBFF_0%,#EFF4FF_100%)] p-4">
-                        <div className="flex items-center justify-between">
-                          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#295CFF]">
-                            <Icon size={20} />
-                          </div>
-                          <span className="rounded-full border border-[#D7E2F5] bg-white px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#295CFF]">
-                            Product screen
-                          </span>
-                        </div>
-                        <div className="mt-4 rounded-[1.2rem] border border-[#DDE6F5] bg-[#081426] p-4">
-                          <div className="grid grid-cols-3 gap-2">
-                            <div className="rounded-xl bg-white/8 p-3" />
-                            <div className="rounded-xl bg-white/8 p-3" />
-                            <div className="rounded-xl bg-[#18C37D]/22 p-3" />
-                          </div>
-                          <div className="mt-3 rounded-xl bg-white/8 p-3" />
-                          <div className="mt-2 grid grid-cols-2 gap-2">
-                            <div className="rounded-xl bg-white/8 p-3" />
-                            <div className="rounded-xl bg-white/8 p-3" />
-                          </div>
-                        </div>
-                      </div>
-                      <h3 className="mt-5 text-lg font-semibold tracking-tight text-[#081426]">
-                        {screen.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-6 text-[#64748B]">
-                        {screen.subtitle}
-                      </p>
-                    </div>
-                  </Reveal>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="use-cases" className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Industry Use Cases"
-              title="Show decision makers where NiWa fits in their business"
-              description="The use-case layer answers the practical question every buyer has: what exactly would we automate first?"
-              align="center"
-            />
-          </Reveal>
-
-          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {industries.map((industry, index) => {
-              const Icon = industry.icon;
-
-              return (
-                <Reveal key={industry.title} delay={index * 0.04}>
-                  <div className="h-full rounded-[1.8rem] border border-[#E5E7EB] bg-white p-6 shadow-[0_24px_60px_-42px_rgba(8,20,38,0.14)] transition-all hover:-translate-y-1 hover:border-[#C9D7F7]">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0F5FF] text-[#295CFF]">
-                      <Icon size={22} />
-                    </div>
-                    <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#081426]">
-                      {industry.title}
-                    </h3>
-                    <div className="mt-4 space-y-3">
-                      {industry.bullets.map((item) => (
-                        <div
-                          key={item}
-                          className="flex items-start gap-3 rounded-2xl border border-[#E5E7EB] bg-[#F8FAFC] px-4 py-3 text-sm leading-6 text-[#475569]"
-                        >
-                          <CheckCircle2 size={16} className="mt-1 shrink-0 text-[#18C37D]" />
-                          {item}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section id="integrations" className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="space-y-12">
-            <Reveal>
-              <SectionHeading
-                eyebrow="Integrations"
-                title="Can it integrate with my software? That answer should be obvious."
-                description="NiWa is positioned as an integration-first communication layer that works with operational systems, APIs, and event-driven workflows."
-              />
-            </Reveal>
-
-            <div className="space-y-5">
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {integrations.map((integration, index) => {
-                  const Icon = integration.icon;
-
-                  return (
-                    <Reveal key={integration.label} delay={index * 0.03}>
-                      <div className="rounded-[1.5rem] border border-[#E5E7EB] bg-white p-5 shadow-[0_20px_50px_-38px_rgba(8,20,38,0.14)]">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0F5FF] text-[#295CFF]">
-                          <Icon size={20} />
-                        </div>
-                        <h3 className="mt-4 text-lg font-semibold tracking-tight text-[#081426]">
-                          {integration.label}
-                        </h3>
-                        <p className="mt-2 text-sm leading-6 text-[#64748B]">
-                          Connect existing systems without replacing the tools your team already depends on.
-                        </p>
-                      </div>
-                    </Reveal>
-                  );
-                })}
-              </div>
-
-              <div className="rounded-[1.75rem] border border-[#E5E7EB] bg-white p-6 shadow-[0_20px_50px_-38px_rgba(8,20,38,0.14)]">
-                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#295CFF]">
-                  Future integrations
-                </p>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  {futureIntegrations.map((item) => (
-                    <div
-                      key={item}
-                      className="rounded-full border border-[#E5E7EB] bg-[#F8FAFC] px-4 py-2 text-sm font-medium text-[#475569]"
-                    >
-                      {item}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid gap-6 lg:grid-cols-2">
-            <Reveal>
-              <div className="h-full rounded-[2rem] border border-[#E5E7EB] bg-white p-7 shadow-[0_24px_60px_-40px_rgba(8,20,38,0.14)]">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#94A3B8]">
-                  Without NiWa
-                </p>
-                <h2 className="mt-4 text-3xl font-black tracking-[-0.04em] text-[#081426]">
-                  Manual messaging compounds every operational delay
-                </h2>
-                <ul className="mt-8 space-y-4">
-                  {[
-                    "Manual messaging",
-                    "No automation",
-                    "Missed follow-ups",
-                    "Poor customer experience",
-                    "Multiple software and no communication layer",
-                  ].map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 rounded-2xl border border-[#E5E7EB] bg-[#F8FAFC] px-4 py-4 text-sm leading-6 text-[#475569]"
-                    >
-                      <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#94A3B8]" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.08}>
-              <div className="h-full rounded-[2rem] border border-[#D5E2FF] bg-[linear-gradient(180deg,#081426_0%,#133056_100%)] p-7 text-white shadow-[0_28px_70px_-42px_rgba(8,20,38,0.38)]">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A8C2FF]">
-                  With NiWa
-                </p>
-                <h2 className="mt-4 text-3xl font-black tracking-[-0.04em] text-white">
-                  Communication becomes a system, not a staff dependency
-                </h2>
-                <ul className="mt-8 space-y-4">
-                  {[
-                    "Automated workflows",
-                    "AI conversations",
-                    "Centralized communication",
-                    "Real-time analytics",
-                    "Higher customer satisfaction",
-                  ].map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-4 text-sm leading-6 text-slate-200"
-                    >
-                      <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#18C37D]" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section id="security" className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="space-y-12">
-            <Reveal>
-              <div className="max-w-3xl">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#D8E4F6] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#295CFF] shadow-[0_10px_30px_-24px_rgba(41,92,255,0.24)]">
-                  <ShieldCheck size={14} className="text-[#295CFF]" />
-                  Enterprise-Grade Security
-                </div>
-                <h2 className="mt-6 text-balance text-3xl font-black tracking-[-0.04em] text-[#081426] sm:text-4xl lg:text-5xl">
-                  Enterprise Security Built Into Every Conversation
-                </h2>
-                <p className="mt-5 text-base leading-8 text-[#64748B] sm:text-lg">
-                  NiWa is built with enterprise-grade security to help businesses automate customer communication with confidence. From secure APIs and encrypted communication to role-based access and cloud infrastructure, every part of the platform is designed to protect your business and customer data.
-                </p>
-                <p className="mt-5 text-sm font-medium leading-7 text-[#475569] sm:text-base">
-                  Built using the official WhatsApp Business Platform and modern cloud infrastructure.
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.08}>
-              <div className="rounded-[2rem] border border-[#E5E7EB] bg-white p-7 shadow-[0_24px_60px_-38px_rgba(8,20,38,0.14)]">
-                <div className="flex items-center gap-3 text-[#295CFF]">
-                  <ShieldCheck size={22} />
-                  <span className="text-sm font-semibold uppercase tracking-[0.18em]">
-                    Enterprise Security Features
-                  </span>
-                </div>
-                <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                  {securityItems.map((item) => (
-                    <div
-                      key={item.title}
-                      className="group rounded-2xl border border-[#E5E7EB] bg-[#F8FAFC] px-4 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C9D7F7] hover:bg-white hover:shadow-[0_18px_40px_-34px_rgba(8,20,38,0.16)]"
-                    >
-                      <div className="flex items-start gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#DCE6F7] bg-white text-[#295CFF]">
-                          <item.icon size={18} />
-                        </div>
-                        <div>
-                          <h3 className="text-sm font-semibold leading-6 text-[#081426]">
-                            {item.title}
-                          </h3>
-                          <p className="mt-1 text-sm leading-6 text-[#64748B]">
-                            {item.description}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-6 border-t border-[#E5E7EB] pt-5">
-                  <div className="flex flex-wrap gap-3">
-                    {securityTrustBadges.map((item) => (
-                      <div
-                        key={item}
-                        className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-4 py-2 text-sm font-medium text-[#334155]"
-                      >
-                        <CheckCircle2 size={15} className="text-[#18C37D]" />
-                        {item}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section id="faq" className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              eyebrow="FAQ"
-              title="Business-focused answers that reduce friction before the demo"
-              description="These questions are framed for owners and operators, not technical evaluators."
-              align="center"
-            />
-          </Reveal>
-
-          <div className="mt-12 grid gap-5 lg:grid-cols-2">
-            {faqs.map((faq, index) => (
-              <Reveal key={faq.question} delay={index * 0.04}>
-                <details className="group rounded-[1.5rem] border border-[#E5E7EB] bg-white p-6 shadow-[0_20px_50px_-38px_rgba(8,20,38,0.14)]">
-                  <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-lg font-semibold tracking-tight text-[#081426] [&::-webkit-details-marker]:hidden">
-                    <span>{faq.question}</span>
-                    <span className="mt-1 text-[#295CFF] transition-transform group-open:rotate-45">
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-4 pr-8 text-sm leading-7 text-[#64748B] sm:text-base">
-                    {faq.answer}
-                  </p>
-                </details>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="final-cta" className="pb-20 pt-8 sm:pb-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal>
-            <div className="overflow-hidden rounded-[2.6rem] border border-[#D5E2FF] bg-[linear-gradient(135deg,#081426_0%,#1B3E71_48%,#295CFF_100%)] px-7 py-10 text-white shadow-[0_30px_80px_-40px_rgba(8,20,38,0.34)] sm:px-10 sm:py-12 lg:px-14 lg:py-16">
-              <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end">
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#C3D6FF]">
-                    Start Automating Customer Communication Today.
-                  </p>
-                  <h2 className="mt-4 max-w-3xl text-balance text-3xl font-black tracking-[-0.04em] text-white sm:text-4xl lg:text-5xl">
-                    Book a personalized demo and see how NiWa can automate your
-                    business communication in less than 30 minutes.
-                  </h2>
-                  <p className="mt-5 max-w-2xl text-base leading-8 text-slate-100 sm:text-lg">
-                    The next step should be obvious: review your current
-                    workflows, identify repetitive communication, and map it to
-                    automation.
-                  </p>
-                  <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                    <a
-                      href="https://calendly.com/mavyakunal/business-call"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-7 py-4 font-semibold text-[#081426] transition-all hover:-translate-y-0.5"
-                    >
-                      Book Demo
-                      <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-                    </a>
-                    <Link
-                      href="/contact-us"
-                      className="inline-flex items-center justify-center rounded-2xl border border-white/20 bg-white/10 px-7 py-4 font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-white/14"
-                    >
-                      Schedule Consultation
-                    </Link>
-                  </div>
-                </div>
-
-                <div className="rounded-[2rem] border border-white/12 bg-white/[0.08] p-6 backdrop-blur-sm">
-                  <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#C3D6FF]">
-                    Why book now
-                  </p>
-                  <div className="mt-5 space-y-3">
-                    {[
-                      "See where manual reminders can be removed first",
-                      "Review integration fit with your current software",
-                      "Understand how WhatsApp automation and AI work together",
-                      "Assess rollout scope for your business in one session",
-                    ].map((item) => (
-                      <div
-                        key={item}
-                        className="rounded-2xl border border-white/10 bg-white/[0.08] px-4 py-3 text-sm leading-6 text-slate-100"
-                      >
-                        {item}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <motion.div
-        initial={false}
-        animate={{
-          y: showStickyCta ? 0 : 120,
-          opacity: showStickyCta ? 1 : 0,
-        }}
-        transition={{ duration: 0.25, ease: "easeOut" }}
-        className="fixed inset-x-0 bottom-0 z-40 px-4 pb-4"
+    <>
+      {/* ==================== MOBILE VIEW (< md) ==================== */}
+      <div
+        id="top"
+        className="flex w-full flex-col gap-10 bg-[#faf9f7] px-4 pt-20 pb-8 md:hidden"
       >
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 rounded-2xl border border-[#D5E2FF] bg-white/96 px-4 py-3 shadow-[0_24px_60px_-36px_rgba(8,20,38,0.22)] backdrop-blur-xl sm:px-5">
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-[#081426]">
-              Ready to automate customer communication?
-            </p>
-            <p className="hidden text-sm text-[#64748B] sm:block">
-              Book a demo and review the right workflow starting point for your business.
-            </p>
+        {/* 1. Mobile Hero Section */}
+        <section className="flex flex-col gap-4 pt-2">
+          <h1 className="font-display text-[40px] font-bold leading-[48px] tracking-[-0.02em] text-[#1a1c1b]">
+            Run your business from{" "}
+            <span className="relative inline-block">
+              one place.
+              <svg
+                aria-hidden="true"
+                className="absolute -bottom-1 left-0 h-3 w-full text-[#cc4900]"
+                fill="none"
+                preserveAspectRatio="none"
+                viewBox="0 0 200 12"
+              >
+                <path
+                  d="M2 9.5C48 3.5 132 1.5 198 8.5"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeWidth="4"
+                />
+              </svg>
+            </span>
+          </h1>
+
+          <p className="text-[16px] leading-[24px] text-[#3d4948]">
+            NiWa connects customers, follow-ups, calls, orders, invoices,
+            payments and daily operations—so your team always knows what happens
+            next.
+          </p>
+
+          <div className="flex flex-col gap-2 pt-1">
+            <a
+              href="https://calendly.com/mavyakunal/business-call"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#006763] px-6 text-[14px] font-medium leading-[20px] text-white shadow-sm transition-all hover:bg-[#00837d] active:scale-[0.98]"
+            >
+              <span>Request a demo</span>
+              <span className="material-symbols-outlined text-[18px]">
+                arrow_forward
+              </span>
+            </a>
+            <a
+              href="#connected-workspace"
+              className="flex min-h-[48px] items-center justify-center rounded-xl bg-white px-6 text-[14px] font-medium leading-[20px] text-[#1a1c1b] shadow-sm transition-all hover:bg-[#f4f3f1] active:scale-[0.98]"
+            >
+              Explore NiWa
+            </a>
           </div>
+
           <a
             href="https://calendly.com/mavyakunal/business-call"
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 rounded-xl bg-[#295CFF] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#234fe0]"
+            className="flex items-center justify-between gap-2 rounded-xl bg-[#dbe1ff]/50 p-4 text-[#00174b] shadow-sm transition-colors hover:bg-[#dbe1ff]/70"
           >
-            Book Demo
+            <div className="flex min-w-0 items-center gap-2">
+              <span
+                className="material-symbols-outlined shrink-0 text-[#0051d5]"
+                style={{ fontVariationSettings: "'FILL' 1" }}
+              >
+                event
+              </span>
+              <span className="truncate text-[12px] font-medium leading-[16px]">
+                NiWa Live Walkthrough — Every Thursday, 2:00 PM EST
+              </span>
+            </div>
+            <span className="shrink-0 text-[12px] font-medium leading-[16px] text-[#0051d5]">
+              Register →
+            </span>
           </a>
-        </div>
-      </motion.div>
-    </div>
-  );
-}
 
-function SparkWorkflowIcon(props) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M5 12h4" />
-      <path d="M15 12h4" />
-      <path d="M12 5v4" />
-      <path d="M12 15v4" />
-      <circle cx="12" cy="12" r="2.5" />
-      <path d="m17.5 6.5 1 1" />
-      <path d="m5.5 18.5 1 1" />
-      <path d="m6.5 6.5-1 1" />
-      <path d="m18.5 18.5-1 1" />
-    </svg>
+          {/* 2-column grid of 8 colourful rounded-square app module tiles */}
+          <div className="grid grid-cols-2 gap-2 pt-1">
+            {mobileModuleTiles.map((tile) => (
+              <div
+                key={tile.label}
+                className={`flex items-center gap-2 rounded-xl p-4 shadow-sm transition-transform active:scale-[0.98] ${tile.tileClass}`}
+              >
+                <div
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${tile.iconBoxClass}`}
+                >
+                  <span className="material-symbols-outlined text-[20px]">
+                    {tile.icon}
+                  </span>
+                </div>
+                <span className="truncate text-[14px] font-medium leading-[20px]">
+                  {tile.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 2. Mobile Connected Workspace Section */}
+        <section
+          className="flex flex-col gap-4"
+          id="connected-workspace"
+        >
+          <div className="flex flex-col gap-1">
+            <span className="text-[12px] font-medium uppercase tracking-wider leading-[16px] text-[#006763]">
+              Connected Workspace
+            </span>
+            <h2 className="font-display text-[32px] font-semibold leading-[40px] tracking-[-0.01em] text-[#1a1c1b]">
+              Everything connected. Nothing missed.
+            </h2>
+            <p className="text-[14px] leading-[20px] text-[#3d4948]">
+              Every customer interaction, follow-up task, AI call outcome,
+              invoice, and payment lives in one unified timeline.
+            </p>
+          </div>
+
+          <div className="w-full overflow-hidden rounded-xl bg-white p-2 shadow-sm">
+            <ConnectedWorkflowGraphic className="h-auto w-full rounded-lg" />
+          </div>
+
+          {/* Meridian Logistics Ltd. workspace card */}
+          <div className="flex flex-col gap-4 rounded-xl bg-white p-4 shadow-md">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-2">
+                <div className="font-display flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#006763] text-[18px] font-medium text-white">
+                  ML
+                </div>
+                <div className="flex min-w-0 flex-col">
+                  <span className="font-display truncate text-[18px] font-medium leading-[24px] text-[#1a1c1b]">
+                    Meridian Logistics Ltd.
+                  </span>
+                  <div className="mt-0.5 flex items-center gap-1">
+                    <span className="rounded-full bg-[#7ff6ed]/50 px-2 py-0.5 text-[12px] font-medium leading-[16px] text-[#00201e]">
+                      Active Account
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-2 rounded-lg bg-[#f4f3f1] p-2">
+              <div className="flex flex-col">
+                <span className="text-[12px] leading-[16px] text-[#3d4948]">
+                  Open Balance
+                </span>
+                <span className="font-display text-[18px] font-medium leading-[24px] text-[#1a1c1b]">
+                  ₹14,250.00
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={handleLogActivity}
+                className="flex min-h-[44px] items-center gap-1 rounded-xl bg-[#006763] px-4 text-[12px] font-medium leading-[16px] text-white transition-all hover:bg-[#00837d] active:scale-[0.97]"
+              >
+                <span className="material-symbols-outlined text-[18px]">
+                  {activityLogged ? "check" : "add_circle"}
+                </span>
+                <span>{activityLogged ? "Logged" : "Log Activity"}</span>
+              </button>
+            </div>
+
+            {/* Vertical stack of 4 colourful status cards */}
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between rounded-xl bg-[#dbe1ff]/40 p-4 text-[#00174b]">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="material-symbols-outlined shrink-0 text-[#0051d5]">
+                    event_available
+                  </span>
+                  <div className="flex min-w-0 flex-col">
+                    <span className="truncate text-[14px] font-medium leading-[20px]">
+                      Follow-up Task
+                    </span>
+                    <span className="truncate text-[12px] leading-[16px] text-[#003ea8]">
+                      Confirm Q3 freight schedule
+                    </span>
+                  </div>
+                </div>
+                <span className="shrink-0 rounded-full bg-[#0051d5] px-2 py-1 text-[12px] font-medium leading-[16px] text-white">
+                  Due Today
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between rounded-xl bg-[#ffdbce]/50 p-4 text-[#370e00]">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="material-symbols-outlined shrink-0 text-[#cc4900]">
+                    phone_in_talk
+                  </span>
+                  <div className="flex min-w-0 flex-col">
+                    <span className="truncate text-[14px] font-medium leading-[20px]">
+                      AI Call Outcome
+                    </span>
+                    <span className="truncate text-[12px] leading-[16px] text-[#7f2b00]">
+                      Confirmed delivery window
+                    </span>
+                  </div>
+                </div>
+                <span className="shrink-0 rounded-full bg-[#cc4900] px-2 py-1 text-[12px] font-medium leading-[16px] text-[#fffbff]">
+                  Completed
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between rounded-xl bg-[#7ff6ed]/40 p-4 text-[#00201e]">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="material-symbols-outlined shrink-0 text-[#006763]">
+                    description
+                  </span>
+                  <div className="flex min-w-0 flex-col">
+                    <span className="truncate text-[14px] font-medium leading-[20px]">
+                      Invoice Status
+                    </span>
+                    <span className="truncate text-[12px] leading-[16px] text-[#00504c]">
+                      INV-2048 • ₹6,400.00
+                    </span>
+                  </div>
+                </div>
+                <span className="shrink-0 rounded-full bg-[#006763] px-2 py-1 text-[12px] font-medium leading-[16px] text-white">
+                  Sent
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between rounded-xl bg-[#efeeec] p-4 text-[#1a1c1b]">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="material-symbols-outlined shrink-0 text-[#00837d]">
+                    account_balance_wallet
+                  </span>
+                  <div className="flex min-w-0 flex-col">
+                    <span className="truncate text-[14px] font-medium leading-[20px]">
+                      Payment Status
+                    </span>
+                    <span className="truncate text-[12px] leading-[16px] text-[#3d4948]">
+                      ACH Transfer • Friday
+                    </span>
+                  </div>
+                </div>
+                <span className="shrink-0 rounded-full bg-[#00837d] px-2 py-1 text-[12px] font-medium leading-[16px] text-[#f3fffd]">
+                  Scheduled
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Mobile Daily Operations Section */}
+        <section className="flex flex-col gap-4" id="mobile-operations">
+          <div className="flex flex-col gap-1">
+            <span className="text-[12px] font-medium uppercase tracking-wider leading-[16px] text-[#cc4900]">
+              Daily Operations
+            </span>
+            <h2 className="font-display text-[32px] font-semibold leading-[40px] tracking-[-0.01em] text-[#1a1c1b]">
+              Built for the work your business does every day.
+            </h2>
+            <p className="text-[14px] leading-[20px] text-[#3d4948]">
+              Replace scattered spreadsheets and disconnected tools with modular
+              workflows that work together out of the box.
+            </p>
+          </div>
+
+          <div className="w-full overflow-hidden rounded-xl bg-white p-2 shadow-sm">
+            <ModularOperationsGraphic className="h-auto w-full rounded-lg" />
+          </div>
+
+          {/* Single-column stack of 6 colourful module cards */}
+          <div className="flex flex-col gap-2">
+            {mobileDailyOperationCards.map((card) => (
+              <div
+                key={card.title}
+                className="flex items-start gap-4 rounded-xl bg-white p-4 shadow-sm"
+              >
+                <div
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${card.iconBoxClass}`}
+                >
+                  <span className="material-symbols-outlined">{card.icon}</span>
+                </div>
+                <div className="flex min-w-0 flex-col gap-1">
+                  <h3 className="font-display text-[18px] font-medium leading-[24px] text-[#1a1c1b]">
+                    {card.title}
+                  </h3>
+                  <p className="text-[14px] leading-[20px] text-[#3d4948]">
+                    {card.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 4. Mobile Practical AI Section */}
+        <section className="flex flex-col gap-4" id="mobile-ai">
+          <div className="flex flex-col gap-1">
+            <span className="text-[12px] font-medium uppercase tracking-wider leading-[16px] text-[#0051d5]">
+              Practical AI
+            </span>
+            <h2 className="font-display text-[32px] font-semibold leading-[40px] tracking-[-0.01em] text-[#1a1c1b]">
+              AI that helps get work done.
+            </h2>
+            <p className="text-[14px] leading-[20px] text-[#3d4948]">
+              Ask NiWa in plain language to handle repetitive operational tasks,
+              surface urgent follow-ups, or summarize entire customer histories.
+            </p>
+          </div>
+
+          {/* Action pills */}
+          <div className="flex flex-wrap gap-2">
+            {aiPrompts.map((prompt) => {
+              const isActive = activePrompt === prompt.key;
+              return (
+                <button
+                  key={prompt.key}
+                  type="button"
+                  onClick={() => setActivePrompt(prompt.key)}
+                  className={`min-h-[44px] rounded-full px-4 text-[12px] font-medium leading-[16px] shadow-sm transition-all ${
+                    isActive
+                      ? "bg-[#006763] text-white"
+                      : "bg-white text-[#1a1c1b] hover:bg-[#f4f3f1]"
+                  }`}
+                >
+                  {prompt.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* AI Queue preview card */}
+          <div className="flex flex-col gap-4 rounded-xl bg-white p-4 shadow-md">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-2">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7ff6ed]/50 text-[#00201e]">
+                  <span className="material-symbols-outlined text-[20px]">
+                    auto_awesome
+                  </span>
+                </div>
+                <div className="flex min-w-0 flex-col">
+                  <span className="font-display truncate text-[18px] font-medium leading-[24px] text-[#1a1c1b]">
+                    {mobileQueue.title}
+                  </span>
+                  <span className="text-[12px] leading-[16px] text-[#3d4948]">
+                    {mobileQueue.subtitle}
+                  </span>
+                </div>
+              </div>
+              <span className="shrink-0 rounded-full bg-[#7ff6ed]/40 px-2 py-1 text-[12px] font-medium leading-[16px] text-[#00201e]">
+                Ready
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              {mobileQueue.items.map((item) => (
+                <div
+                  key={item.name}
+                  className="flex items-center justify-between rounded-xl bg-[#ffdbce]/40 p-4 text-[#370e00]"
+                >
+                  <div className="flex min-w-0 flex-col">
+                    <span className="truncate text-[14px] font-medium leading-[20px]">
+                      {item.name}
+                    </span>
+                    <span className="text-[12px] leading-[16px] text-[#7f2b00]">
+                      {item.meta}
+                    </span>
+                  </div>
+                  <span className="font-display shrink-0 text-[18px] font-medium leading-[24px] text-[#a33900]">
+                    {item.amount}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 5. Mobile Ecosystem Section */}
+        <section className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1">
+            <span className="text-[12px] font-medium uppercase tracking-wider leading-[16px] text-[#006763]">
+              Ecosystem
+            </span>
+            <h2 className="font-display text-[32px] font-semibold leading-[40px] tracking-[-0.01em] text-[#1a1c1b]">
+              Connect your existing tools.
+            </h2>
+            <p className="text-[14px] leading-[20px] text-[#3d4948]">
+              NiWa syncs seamlessly with the software your team already relies
+              on—no rip-and-replace required.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            {mobileIntegrations.map((tool) => (
+              <div
+                key={tool.label}
+                className="flex flex-col items-center justify-center gap-2 rounded-xl bg-white p-4 text-center shadow-sm"
+              >
+                <div
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl ${tool.iconBoxClass}`}
+                >
+                  <span className="material-symbols-outlined">{tool.icon}</span>
+                </div>
+                <span className="text-[14px] font-medium leading-[20px] text-[#1a1c1b]">
+                  {tool.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 6. Mobile Final CTA Banner */}
+        <section
+          className="flex flex-col gap-4 rounded-xl bg-[#006763] p-6 text-white shadow-md"
+          id="mobile-cta"
+        >
+          <h2 className="font-display text-[32px] font-semibold leading-[40px] tracking-[-0.01em] text-white">
+            See your business in one place.
+          </h2>
+          <p className="text-[14px] leading-[20px] text-[#f3fffd]">
+            Get a personalized walkthrough of NiWa tailored to your team&apos;s
+            daily workflows, customers, and operations.
+          </p>
+          <a
+            href="https://calendly.com/mavyakunal/business-call"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-white px-6 text-[14px] font-medium leading-[20px] text-[#006763] shadow-sm transition-all hover:bg-[#f4f3f1] active:scale-[0.98]"
+          >
+            <span>Request a demo</span>
+            <span className="material-symbols-outlined text-[18px]">
+              arrow_forward
+            </span>
+          </a>
+        </section>
+      </div>
+
+      {/* ==================== DESKTOP VIEW (md+) ==================== */}
+      <div className="hidden w-full flex-col md:flex">
+        {/* HERO SECTION */}
+        <section className="relative overflow-hidden bg-[#faf9f7] pt-16 pb-24 lg:pt-24 lg:pb-32">
+          <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+            <div className="hero-enter mb-8 inline-flex items-center gap-2 rounded-full border border-teal-200/80 bg-gradient-to-r from-teal-50 via-blue-50 to-orange-50 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal-800 shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-gradient-to-r from-[#00a099] to-orange-500" />
+              <span>All-in-one Business Operations System</span>
+            </div>
+
+            <h1 className="hero-enter hero-delay-1 font-display mx-auto mb-6 max-w-3xl text-4xl font-bold tracking-tight text-slate-900 sm:text-[54px] sm:leading-[62px]">
+              Run your business from{" "}
+              <span className="relative inline-block px-2">
+                <span className="relative z-10">one place.</span>
+                <svg
+                  aria-hidden="true"
+                  className="absolute -bottom-1 left-0 z-0 h-5 w-full text-orange-400/80"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  viewBox="0 0 220 20"
+                >
+                  <path
+                    d="M4 13C55 5 155 3 216 12"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeWidth="10"
+                  />
+                </svg>
+              </span>
+            </h1>
+
+            <p className="hero-enter hero-delay-2 mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-slate-600">
+              NiWa connects customers, follow-ups, calls, orders, invoices,
+              payments and daily operations—so your team always knows what
+              happens next.
+            </p>
+
+            <div className="hero-enter hero-delay-3 mb-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <a
+                href="#cta"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#00a099] px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#00a099]/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#00827c] hover:shadow-lg hover:shadow-[#00a099]/30 sm:w-auto"
+              >
+                <span>Request a demo</span>
+                <span className="material-symbols-outlined text-[18px]">
+                  arrow_forward
+                </span>
+              </a>
+              <a
+                href="#workspace"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-sm font-semibold text-slate-800 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-300 hover:bg-teal-50/40 hover:shadow-md sm:w-auto"
+              >
+                <span>Explore NiWa</span>
+              </a>
+            </div>
+
+            <div className="hero-enter hero-delay-4 inline-flex items-center gap-3 rounded-full border border-slate-200/80 bg-white px-5 py-2.5 text-xs text-slate-600 shadow-sm sm:text-sm">
+              <span className="material-symbols-outlined text-[18px] text-[#00a099]">
+                calendar_month
+              </span>
+              <span>
+                <strong className="font-semibold text-slate-900">
+                  NiWa Live Walkthrough
+                </strong>{" "}
+                — Every Thursday, 2:00 PM EST
+              </span>
+              <a
+                href="#cta"
+                className="ml-1 inline-flex items-center gap-1 font-semibold text-[#00a099] hover:underline"
+              >
+                Register{" "}
+                <span className="material-symbols-outlined text-[14px]">
+                  arrow_forward
+                </span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* CURVED SECTION DIVIDER & APP ICON GRID */}
+        <section className="relative bg-slate-50 pt-8 pb-24" id="modules">
+          <div className="pointer-events-none absolute top-0 right-0 left-0 -translate-y-[98%] overflow-hidden leading-none">
+            <svg
+              aria-hidden="true"
+              className="relative block h-12 w-full text-slate-50 sm:h-20"
+              preserveAspectRatio="none"
+              viewBox="0 0 1440 80"
+            >
+              <path
+                d="M0,80 C480,0 960,0 1440,80 L1440,80 L0,80 Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-2 gap-5 sm:grid-cols-4 sm:gap-7">
+              {moduleGridItems.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  style={{ transitionDelay: item.delay }}
+                  className={`reveal-on-scroll is-visible group flex flex-col items-center rounded-2xl border bg-white p-5 text-center shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${item.cardClass}`}
+                >
+                  <div
+                    className={`mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border shadow-sm transition-transform duration-200 group-hover:scale-105 ${item.iconBoxClass}`}
+                  >
+                    <span
+                      className="material-symbols-outlined text-[28px]"
+                      style={{ fontVariationSettings: "'FILL' 1" }}
+                    >
+                      {item.icon}
+                    </span>
+                  </div>
+                  <span className="text-sm font-semibold text-slate-800">
+                    {item.label}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* WORKSPACE PREVIEW */}
+        <section className="bg-white py-24" id="workspace">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="reveal-on-scroll is-visible mx-auto mb-10 max-w-2xl text-center">
+              <span className="text-xs font-bold tracking-wider text-[#00a099] uppercase">
+                Connected Workspace
+              </span>
+              <h2 className="font-display mt-2 mb-4 text-3xl font-bold text-slate-900 sm:text-4xl">
+                Everything connected. Nothing missed.
+              </h2>
+              <p className="text-lg text-slate-600">
+                Every customer interaction, follow-up task, AI call outcome,
+                invoice, and payment lives in one unified timeline.
+              </p>
+            </div>
+
+            {/* Connected Workflow Vector Graphic */}
+            <div className="reveal-on-scroll is-visible mb-12 flex justify-center">
+              <ConnectedWorkflowGraphic />
+            </div>
+
+            {/* Software UI Preview Card */}
+            <div className="reveal-on-scroll is-visible rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xl sm:p-8">
+              <div className="mb-6 flex flex-col justify-between gap-4 rounded-xl border border-slate-200/60 bg-slate-50 p-5 pb-6 md:flex-row md:items-center">
+                <div className="flex items-center gap-4">
+                  <div className="font-display flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#00a099] to-teal-700 text-lg font-bold text-white shadow-sm">
+                    ML
+                  </div>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h3 className="font-display text-lg font-bold text-slate-900">
+                        Meridian Logistics Ltd.
+                      </h3>
+                      <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                        Active Account
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-slate-500">
+                      Account Owner: Elena Rostova • Last contact: 2 hours ago
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-4">
+                  <div className="text-right">
+                    <div className="text-xs text-slate-500">Open Balance</div>
+                    <div className="font-display text-lg font-bold text-slate-900">
+                      $14,250.00
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="rounded-lg bg-[#00a099] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#00827c]"
+                  >
+                    Log Activity
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+                <div className="flex flex-col justify-between rounded-xl border border-slate-200/70 bg-slate-50/70 p-5 transition-colors hover:border-blue-200">
+                  <div>
+                    <div className="mb-3 flex items-center justify-between">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600">
+                        <span className="material-symbols-outlined text-[16px]">
+                          event_repeat
+                        </span>
+                        Follow-up Task
+                      </span>
+                      <span className="rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700">
+                        Due Today
+                      </span>
+                    </div>
+                    <p className="mb-1 text-sm font-semibold text-slate-900">
+                      Confirm Q3 freight volume
+                    </p>
+                    <p className="text-xs text-slate-600">
+                      Assigned to Marcus Vance • 3:00 PM
+                    </p>
+                  </div>
+                  <div className="mt-4 flex items-center gap-2 border-t border-slate-200/60 pt-3 text-xs text-slate-600">
+                    <span className="material-symbols-outlined text-[16px] text-blue-600">
+                      check_circle
+                    </span>
+                    <span>Auto-reminder armed</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col justify-between rounded-xl border border-slate-200/70 bg-slate-50/70 p-5 transition-colors hover:border-orange-200">
+                  <div>
+                    <div className="mb-3 flex items-center justify-between">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-orange-600">
+                        <span className="material-symbols-outlined text-[16px]">
+                          call
+                        </span>
+                        AI Call Outcome
+                      </span>
+                      <span className="rounded-full border border-orange-200 bg-orange-50 px-2 py-0.5 text-[11px] font-semibold text-orange-700">
+                        Completed
+                      </span>
+                    </div>
+                    <p className="mb-1 text-sm font-semibold text-slate-900">
+                      Renewal check-in call
+                    </p>
+                    <p className="text-xs text-slate-600">
+                      Client requested updated rate card for 12 routes.
+                    </p>
+                  </div>
+                  <div className="mt-4 flex items-center gap-2 border-t border-slate-200/60 pt-3 text-xs text-slate-600">
+                    <span className="material-symbols-outlined text-[16px] text-orange-600">
+                      graphic_eq
+                    </span>
+                    <span>Transcript &amp; summary saved</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col justify-between rounded-xl border border-slate-200/70 bg-slate-50/70 p-5 transition-colors hover:border-indigo-200">
+                  <div>
+                    <div className="mb-3 flex items-center justify-between">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600">
+                        <span className="material-symbols-outlined text-[16px]">
+                          receipt_long
+                        </span>
+                        Invoice Status
+                      </span>
+                      <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
+                        Sent
+                      </span>
+                    </div>
+                    <p className="mb-1 text-sm font-semibold text-slate-900">
+                      INV-2026-0842
+                    </p>
+                    <p className="text-xs text-slate-600">
+                      Amount: $14,250.00 • Net 15
+                    </p>
+                  </div>
+                  <div className="mt-4 flex items-center gap-2 border-t border-slate-200/60 pt-3 text-xs text-slate-600">
+                    <span className="material-symbols-outlined text-[16px] text-indigo-600">
+                      visibility
+                    </span>
+                    <span>Viewed by client 1h ago</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col justify-between rounded-xl border border-slate-200/70 bg-slate-50/70 p-5 transition-colors hover:border-teal-200">
+                  <div>
+                    <div className="mb-3 flex items-center justify-between">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700">
+                        <span className="material-symbols-outlined text-[16px]">
+                          payments
+                        </span>
+                        Payment Status
+                      </span>
+                      <span className="rounded-full border border-teal-200 bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-700">
+                        Scheduled
+                      </span>
+                    </div>
+                    <p className="mb-1 text-sm font-semibold text-slate-900">
+                      ACH Auto-Pay Pending
+                    </p>
+                    <p className="text-xs text-slate-600">
+                      Expected settlement: Oct 24
+                    </p>
+                  </div>
+                  <div className="mt-4 flex items-center gap-2 border-t border-slate-200/60 pt-3 text-xs text-slate-600">
+                    <span className="material-symbols-outlined text-[16px] text-teal-600">
+                      sync
+                    </span>
+                    <span>Reconciles automatically</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* DAILY OPERATIONS MODULES */}
+        <section className="bg-slate-50 py-24" id="operations">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="reveal-on-scroll is-visible mb-14 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-2xl">
+                <span className="text-xs font-bold tracking-wider text-[#00a099] uppercase">
+                  Daily Operations
+                </span>
+                <h2 className="font-display mt-2 mb-4 text-3xl font-bold text-slate-900 sm:text-4xl">
+                  Built for the work your business does every day.
+                </h2>
+                <p className="text-lg text-slate-600">
+                  Replace scattered spreadsheets and disconnected tools with
+                  modular workflows that work together out of the box.
+                </p>
+              </div>
+
+              <div className="shrink-0">
+                <ModularOperationsGraphic />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {dailyOperationCards.map((card) => (
+                <div
+                  key={card.title}
+                  style={{ transitionDelay: card.delay }}
+                  className={`reveal-on-scroll is-visible group rounded-2xl border border-slate-200/80 bg-white p-7 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${card.cardHoverClass}`}
+                >
+                  <div
+                    className={`mb-5 flex h-11 w-11 items-center justify-center rounded-xl border transition-transform duration-200 group-hover:scale-105 ${card.iconBoxClass}`}
+                  >
+                    <span className="material-symbols-outlined text-[24px]">
+                      {card.icon}
+                    </span>
+                  </div>
+                  <h3 className="font-display mb-2 text-lg font-bold text-slate-900">
+                    {card.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-slate-600">
+                    {card.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* PRACTICAL AI & INTEGRATIONS */}
+        <section className="bg-white py-24" id="ai-actions">
+          <div className="mx-auto max-w-6xl space-y-20 px-4 sm:px-6 lg:px-8">
+            <div className="reveal-on-scroll is-visible grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <span className="text-xs font-bold tracking-wider text-orange-600 uppercase">
+                  Practical AI
+                </span>
+                <h2 className="font-display mt-2 mb-4 text-3xl font-bold text-slate-900 sm:text-4xl">
+                  AI that helps get work done.
+                </h2>
+                <p className="mb-8 text-lg text-slate-600">
+                  Ask NiWa in plain language to handle repetitive operational
+                  tasks, surface urgent follow-ups, or summarize entire customer
+                  histories.
+                </p>
+
+                <div className="flex flex-wrap gap-2.5">
+                  {aiPrompts.map((prompt) => {
+                    const isActive = activePrompt === prompt.key;
+                    return (
+                      <button
+                        key={prompt.key}
+                        type="button"
+                        onClick={() => setActivePrompt(prompt.key)}
+                        className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                          isActive
+                            ? "bg-[#00a099] text-white shadow-sm"
+                            : `bg-slate-100 text-slate-700 ${prompt.hoverClass}`
+                        }`}
+                      >
+                        {prompt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="lg:col-span-7">
+                <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-lg sm:p-8">
+                  <div className="mb-5 flex items-center gap-3 rounded-xl border border-teal-100 bg-gradient-to-r from-teal-50 to-blue-50 px-4 py-3 pb-3">
+                    <span className="material-symbols-outlined text-[20px] text-[#00a099]">
+                      auto_awesome
+                    </span>
+                    <span className="text-sm font-semibold text-slate-900">
+                      {activePromptTitle}
+                    </span>
+                  </div>
+                  <div className="space-y-3 text-sm text-slate-600">
+                    <AiPromptOutput activePrompt={activePrompt} />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              className="reveal-on-scroll is-visible rounded-2xl border border-slate-200/70 bg-slate-50 p-8 text-center sm:p-12"
+              id="integrations"
+            >
+              <span className="text-xs font-bold tracking-wider text-[#00a099] uppercase">
+                Ecosystem
+              </span>
+              <h2 className="font-display mt-2 mb-3 text-3xl font-bold text-slate-900 sm:text-4xl">
+                Connect your existing tools.
+              </h2>
+              <p className="mx-auto mb-10 max-w-xl text-lg text-slate-600">
+                NiWa syncs seamlessly with the software your team already relies
+                on—no rip-and-replace required.
+              </p>
+
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+                {integrations.map((tool) => (
+                  <div
+                    key={tool.label}
+                    className={`group flex flex-col items-center gap-2.5 rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${tool.cardHoverClass}`}
+                  >
+                    <div
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${tool.iconBoxClass}`}
+                    >
+                      <span className="material-symbols-outlined text-[24px]">
+                        {tool.icon}
+                      </span>
+                    </div>
+                    <span className="text-sm font-semibold text-slate-800">
+                      {tool.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* FINAL CTA */}
+        <section
+          className="bg-gradient-to-br from-[#00a099] to-[#007a74] py-24 text-white"
+          id="cta"
+        >
+          <div className="reveal-on-scroll is-visible mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+            <h2 className="font-display mb-5 text-4xl font-bold text-white sm:text-5xl">
+              See your business in one place.
+            </h2>
+            <p className="mx-auto mb-10 max-w-xl text-lg text-teal-50">
+              Get a personalized walkthrough of NiWa tailored to your team&apos;s
+              daily workflows, customers, and operations.
+            </p>
+            <a
+              href="https://calendly.com/mavyakunal/business-call"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-4 text-sm font-bold text-teal-800 shadow-xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-teal-50 hover:shadow-2xl"
+            >
+              <span>Request a demo</span>
+              <span className="material-symbols-outlined text-[18px]">
+                arrow_forward
+              </span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </>
   );
 }
