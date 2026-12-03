@@ -22,30 +22,32 @@ const socialLinks = [
 
 export default function NiwaFooter() {
   return (
-    <footer className="border-t border-slate-200 bg-white pt-8 pb-24 md:py-10">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-          <div className="flex flex-wrap items-center gap-2">
-            <Image
-              src="/products/niwa/niwa-logo-wordmark.png"
-              alt="NiWa"
-              width={320}
-              height={88}
-              className="h-[26px] w-auto object-contain"
-            />
-            <span className="ml-2 text-sm text-slate-500">
-              © 2026 NiWa Inc. All rights reserved.
-            </span>
+    <footer className="border-t border-slate-200 bg-white pt-10 pb-24 md:py-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+          <div className="flex flex-col items-start gap-2.5">
+            <Link href="/products/niwa" className="inline-flex items-center">
+              <Image
+                src="/products/niwa/niwa-logo-wordmark.png"
+                alt="NiWa"
+                width={320}
+                height={88}
+                className="h-7 w-auto object-contain"
+              />
+            </Link>
+            <p className="max-w-xs text-sm text-slate-500">
+              All-in-one business operations system by Easesmith.
+            </p>
           </div>
 
-          <div className="flex flex-col gap-3">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+          <div className="flex flex-col gap-3 md:items-end">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
               Start a conversation
             </span>
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
               <a
                 href="mailto:info@easesmith.com"
-                className="inline-flex items-center gap-3 text-sm font-medium text-slate-700 transition-colors hover:text-[#006763]"
+                className="inline-flex items-center gap-2.5 text-sm font-medium text-slate-700 transition-colors hover:text-[#006763]"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-[#00a099]">
                   <Mail size={16} />
@@ -54,7 +56,7 @@ export default function NiwaFooter() {
               </a>
               <a
                 href="tel:+918925687688"
-                className="inline-flex items-center gap-3 text-sm font-medium text-slate-700 transition-colors hover:text-[#006763]"
+                className="inline-flex items-center gap-2.5 text-sm font-medium text-slate-700 transition-colors hover:text-[#006763]"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-[#00a099]">
                   <Phone size={16} />
@@ -82,25 +84,28 @@ export default function NiwaFooter() {
           </div>
         </div>
 
-        <div className="flex items-center justify-start gap-6 border-t border-slate-100 pt-5 text-sm text-slate-500 md:justify-end">
-          <Link
-            href="/products/niwa/privacy-policy"
-            className="transition-colors hover:text-slate-900"
-          >
-            Privacy
-          </Link>
-          <Link
-            href="/products/niwa/terms-and-conditions"
-            className="transition-colors hover:text-slate-900"
-          >
-            Terms
-          </Link>
-          <Link
-            href="/contact-us"
-            className="transition-colors hover:text-slate-900"
-          >
-            Contact
-          </Link>
+        <div className="mt-8 flex flex-col-reverse items-start justify-between gap-4 border-t border-slate-100 pt-6 text-sm text-slate-500 sm:flex-row sm:items-center">
+          <span>© 2026 NiWa Inc. All rights reserved.</span>
+          <div className="flex items-center gap-6">
+            <Link
+              href="/products/niwa/privacy-policy"
+              className="transition-colors hover:text-slate-900"
+            >
+              Privacy
+            </Link>
+            <Link
+              href="/products/niwa/terms-and-conditions"
+              className="transition-colors hover:text-slate-900"
+            >
+              Terms
+            </Link>
+            <Link
+              href="/contact-us"
+              className="transition-colors hover:text-slate-900"
+            >
+              Contact
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
