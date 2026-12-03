@@ -641,7 +641,7 @@ function AiPromptOutput({ activePrompt }) {
         </p>
         <div className="mt-1 rounded-xl border border-indigo-200/70 bg-indigo-50/60 p-3.5">
           <div className="font-semibold text-slate-900">
-            Meridian Logistics Ltd. — $6,400.00
+            Meridian Logistics Ltd. — ₹6,400.00
           </div>
           <div className="mt-0.5 text-xs font-medium text-indigo-700">
             Net 15 • Includes 4 line items &amp; ACH payment link
@@ -662,7 +662,7 @@ function AiPromptOutput({ activePrompt }) {
         </p>
         <div className="mt-1 space-y-1 rounded-xl border border-emerald-200/70 bg-emerald-50/60 p-3.5">
           <div className="text-xs text-slate-800">
-            • 12 completed orders totaling $48,900
+            • 12 completed orders totaling ₹48,900
           </div>
           <div className="text-xs text-slate-800">
             • 100% on-time payment record (avg. 9 days)
@@ -687,13 +687,13 @@ function AiPromptOutput({ activePrompt }) {
         <div className="rounded-xl border border-orange-200/70 bg-orange-50/60 p-3.5">
           <div className="font-semibold text-slate-900">Apex Supply Co.</div>
           <div className="mt-0.5 text-xs font-medium text-orange-700">
-            $4,120 • 18 days overdue
+            ₹4,120 • 18 days overdue
           </div>
         </div>
         <div className="rounded-xl border border-rose-200/70 bg-rose-50/60 p-3.5">
           <div className="font-semibold text-slate-900">Northstar Retail</div>
           <div className="mt-0.5 text-xs font-medium text-rose-700">
-            $2,890 • 21 days overdue
+            ₹2,890 • 21 days overdue
           </div>
         </div>
       </div>
@@ -1345,7 +1345,7 @@ export default function NiwaLandingClient() {
                   <div className="text-right">
                     <div className="text-xs text-slate-500">Open Balance</div>
                     <div className="font-display text-lg font-bold text-slate-900">
-                      $14,250.00
+                      ₹14,250.00
                     </div>
                   </div>
                   <button
@@ -1431,7 +1431,7 @@ export default function NiwaLandingClient() {
                       INV-2026-0842
                     </p>
                     <p className="text-xs text-slate-600">
-                      Amount: $14,250.00 • Net 15
+                      Amount: ₹14,250.00 • Net 15
                     </p>
                   </div>
                   <div className="mt-4 flex items-center gap-2 border-t border-slate-200/60 pt-3 text-xs text-slate-600">

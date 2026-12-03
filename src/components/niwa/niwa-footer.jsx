@@ -20,7 +20,7 @@ export default function NiwaFooter() {
             </span>
           </div>
           <span className="text-[12px] leading-[16px] text-[#3d4948]">
-            © 2025 NiWa Systems
+            © 2026 NiWa Systems
           </span>
         </div>
         <div className="flex items-center gap-6">
@@ -56,7 +56,7 @@ export default function NiwaFooter() {
               height={88}
               className="h-[26px] w-auto object-contain"
             />
-            <span className="ml-2">© 2024 NiWa Inc. All rights reserved.</span>
+            <span className="ml-2">© 2026 NiWa Inc. All rights reserved.</span>
           </div>
           <div className="flex items-center gap-6">
             <Link
