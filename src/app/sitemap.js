@@ -1,5 +1,5 @@
 const SITE_URL = "https://www.easesmith.com";
-const LAST_SIGNIFICANT_UPDATE = "2026-07-25";
+const LAST_SIGNIFICANT_UPDATE = "2026-12-03";
 
 const INDEXABLE_ROUTES = [
   "/",
@@ -26,5 +26,7 @@ export default function sitemap() {
   return INDEXABLE_ROUTES.map((route) => ({
     url: route === "/" ? SITE_URL : `${SITE_URL}${route}`,
     lastModified: LAST_SIGNIFICANT_UPDATE,
+    changeFrequency: route === "/products/niwa" ? "weekly" : "monthly",
+    priority: route === "/" ? 1.0 : route === "/products/niwa" ? 0.9 : 0.8,
   }));
 }

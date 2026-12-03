@@ -22,6 +22,16 @@ export const metadata = {
   alternates: {
     canonical: pageUrl,
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     title: "NiWa — Run Your Business From One Place",
     description:
